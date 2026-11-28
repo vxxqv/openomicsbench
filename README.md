@@ -16,6 +16,8 @@ OpenOmicsBench is a compact benchmark collection and local toolkit for bioinform
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
 
+[View the release scorecard](https://vxxqv.github.io/openomicsbench/scorecard.html) for GitHub stars, uploaded asset downloads by version and daily history. [How counts are collected](docs/release-scorecard.md).
+
 ## Try one RNA-seq study
 
 `rnaseq-005` is a paired prostate tumour and adjacent non-tumour study. After [installing the package](#install), export its compact input pack and check the design:

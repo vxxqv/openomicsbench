@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
 
 permissions:
   contents: read
@@ -28,6 +30,12 @@ jobs:
           mkdir -p build/pages
           cp site/*.html site/*.css site/*.js site/*.mjs build/pages/
           cp catalog/collection.json build/pages/collection.json
+      - name: Capture release scorecard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/build_release_scorecard.py build/pages/scorecard-data.json \
+            --previous-url https://vxxqv.github.io/openomicsbench/scorecard-data.json
       - name: Add optional website analytics
         env:
           CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
