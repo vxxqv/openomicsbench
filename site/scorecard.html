@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track OpenOmicsBench GitHub stars and release asset downloads over time.">
+  <link rel="canonical" href="https://vxxqv.github.io/openomicsbench/scorecard.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workbench.css">
+  <title>Release scorecard | OpenOmicsBench</title>
+  <script type="module" src="scorecard.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">OpenOmicsBench<span class="brand-mark">/</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./#collection">Collection</a>
+        <a href="demo.html">Browser demo</a>
+        <a href="scorecard.html" aria-current="page">Release scorecard</a>
+        <a href="https://github.com/vxxqv/openomicsbench/releases">GitHub releases ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap workbench">
+    <h1>Release scorecard</h1>
+    <p class="lead">Track GitHub stars and uploaded release asset downloads by version.</p>
+    <p class="hint" id="scorecard-status" role="status">Loading GitHub metrics…</p>
+    <noscript><p>Enable JavaScript to view the scorecard or <a href="scorecard-data.json">open the raw data</a>.</p></noscript>
+    <div id="scorecard" hidden>
+      <dl class="scorecard-overview">
+        <div><dt>GitHub stars</dt><dd id="stars"></dd></div>
+        <div><dt>GitHub asset downloads</dt><dd id="downloads"></dd></div>
+        <div><dt>Releases with uploaded assets</dt><dd id="tracked-releases"></dd></div>
+      </dl>
+      <section class="report" aria-labelledby="versions-heading">
+        <div class="report-heading"><h2 id="versions-heading">Downloads by version</h2></div>
+        <p class="hint">Counts cover uploaded files. GitHub’s automatic source archives, PyPI and Bioconda are outside this measure. A dash means a release has no uploaded assets.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Downloads by version">
+          <table class="report-table">
+            <thead><tr><th scope="col">Version</th><th scope="col">Published (UTC)</th><th scope="col">Assets</th><th scope="col">Downloads</th></tr></thead>
+            <tbody id="releases"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="report" aria-labelledby="history-heading">
+        <div class="report-heading"><h2 id="history-heading">Daily history</h2>
+          <label for="history-series">Metric</label>
+          <select id="history-series"><option value="">GitHub stars</option></select>
+        </div>
+        <p class="hint" id="history-description"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Daily observations">
+          <table class="report-table history-table">
+            <thead><tr><th scope="col">Date (UTC)</th><th id="history-value" scope="col">Stars</th><th scope="col">Change since prior sample</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+        <p class="hint"><a href="scorecard-data.json" download>Download the complete metrics JSON</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="./">OpenOmicsBench</a></div></footer>
+</body>
+</html>
