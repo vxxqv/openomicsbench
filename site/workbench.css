@@ -1,0 +1,68 @@
+.workbench {
+  padding-block: clamp(34px, 6vw, 78px);
+}
+
+.workbench h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(35px, 5.5vw, 70px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.workbench .lead { max-width: 62ch; }
+.workbench h2 { font-size: clamp(24px, 3vw, 34px); }
+.hint { color: var(--muted); font-size: .92rem; }
+
+.input-grid, .details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.input-grid label { font-size: .95rem; font-weight: 700; }
+.input-grid textarea {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  margin-top: .4rem;
+  padding: .7rem .8rem;
+  resize: vertical;
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid #777;
+  font: .95rem/1.5 Consolas, monospace;
+}
+
+.input-grid textarea:focus-visible, .table-scroll:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.workbench-actions, .report-heading {
+  display: flex;
+  gap: .7rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 1rem;
+}
+
+.workbench button { cursor: pointer; }
+.report { margin-top: 2rem; border-top: 1px solid var(--ink); }
+.report-heading { justify-content: space-between; }
+.report-heading h2 { margin: 0; }
+.table-scroll { overflow-x: auto; }
+.report-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.report-table th, .report-table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+.report-table thead th { background: var(--wash); }
+.report-table tbody th { font-weight: 500; }
+.details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.details-grid details { border: 1px solid var(--line); padding: .65rem .8rem; overflow-wrap: anywhere; }
+.details-grid summary { cursor: pointer; font-weight: 700; }
+.details-grid p { font-size: .92rem; }
+.next-step { max-width: 75ch; margin-top: 2.5rem; border-left: 3px solid var(--ink); padding-left: 1rem; }
+.site-header a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25rem; }
+
+@media (max-width: 690px) {
+  .input-grid, .details-grid { grid-template-columns: minmax(0, 1fr); }
+}

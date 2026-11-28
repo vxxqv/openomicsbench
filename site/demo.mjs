@@ -1,0 +1,139 @@
+const examples = {
+  reference: Array.from({ length: 8 }, (_, i) => 'item-00' + (i + 1)),
+  first: ['item-001', 'item-002', 'item-003', 'item-004', 'item-005', 'item-006', 'item-008', 'item-009'],
+  second: ['item-001', 'item-002', 'item-003', 'item-005', 'item-006', 'item-008'],
+};
+
+function readIds(text, name) {
+  const ids = new Set();
+  if (text.length > 50000) throw new Error(name + ' exceeds 50,000 characters.');
+  text.split(/\r\n|\r|\n/).forEach((line, index) => {
+    const id = line.trim();
+    if (!id) return;
+    if (!/^[A-Za-z0-9_.:-]{1,128}$/.test(id)) {
+      throw new Error(name + ', line ' + (index + 1) + ', needs an ID of up to 128 letters, digits, periods, underscores, colons, or hyphens.');
+    }
+    if (ids.has(id)) throw new Error(name + ', line ' + (index + 1) + ', repeats ' + id + '.');
+    ids.add(id);
+  });
+  return ids;
+}
+
+function score(reference, calls) {
+  const matched = [];
+  const extra = [];
+  const missed = [];
+  for (const id of calls) (reference.has(id) ? matched : extra).push(id);
+  for (const id of reference) if (!calls.has(id)) missed.push(id);
+  const precision = calls.size ? matched.length / calls.size : 0;
+  const recall = reference.size ? matched.length / reference.size : 0;
+  return {
+    precision,
+    recall,
+    f1: precision + recall ? (2 * precision * recall) / (precision + recall) : 0,
+    matched: matched.sort(),
+    extra: extra.sort(),
+    missed: missed.sort(),
+  };
+}
+
+export function compare(referenceText, firstText, secondText) {
+  const reference = readIds(referenceText, 'Reference');
+  if (!reference.size) throw new Error('Enter at least one reference ID.');
+  const first = readIds(firstText, 'Method A');
+  const second = readIds(secondText, 'Method B');
+  return {
+    format: 'openomicsbench-browser-demo-v1',
+    reference: [...reference].sort(),
+    methods: { first: score(reference, first), second: score(reference, second) },
+  };
+}
+
+function attachDemo() {
+  const form = document.getElementById('benchmark-form');
+  const fields = Object.fromEntries(Object.keys(examples).map(id => [id, document.getElementById(id)]));
+  const message = document.getElementById('message');
+  const results = document.getElementById('results');
+  const metrics = document.getElementById('metrics');
+  let report = null;
+  const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
+  const displayed = [
+    ['Precision', method => percent.format(method.precision)],
+    ['Recall', method => percent.format(method.recall)],
+    ['F1', method => percent.format(method.f1)],
+    ['Matched IDs', method => method.matched.length],
+    ['Extra IDs', method => method.extra.length],
+    ['Missed IDs', method => method.missed.length],
+  ];
+
+  function render() {
+    const { first, second } = report.methods;
+    const rows = displayed.map(([label, format]) => {
+      const row = document.createElement('tr');
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      row.append(heading);
+      for (const method of [first, second]) {
+        const cell = document.createElement('td');
+        cell.textContent = format(method);
+        row.append(cell);
+      }
+      return row;
+    });
+    metrics.replaceChildren(...rows);
+    for (const [key, method] of Object.entries(report.methods)) {
+      const details = document.getElementById(key + '-details');
+      const groups = [['Matched', method.matched], ['Extra', method.extra], ['Missed', method.missed]];
+      details.replaceChildren(...groups.map(([label, ids]) => {
+        const line = document.createElement('p');
+        const remainder = ids.length > 30 ? ' (+' + (ids.length - 30) + ' more in JSON)' : '';
+        line.textContent = label + ' (' + ids.length + ') · ' + (ids.slice(0, 30).join(', ') || 'None') + remainder;
+        return line;
+      }));
+    }
+    results.hidden = false;
+  }
+
+  function run() {
+    try {
+      report = compare(fields.reference.value, fields.first.value, fields.second.value);
+    } catch (error) {
+      results.hidden = true;
+      report = null;
+      message.textContent = error.message;
+      return;
+    }
+    render();
+    message.textContent = 'Compared both result lists against ' + report.reference.length + ' reference IDs.';
+  }
+
+  function reset() {
+    for (const [id, values] of Object.entries(examples)) fields[id].value = values.join('\n');
+    run();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    run();
+  });
+  form.addEventListener('input', () => {
+    report = null;
+    results.hidden = true;
+    message.textContent = 'Compare results to score your changes.';
+  });
+  document.getElementById('reset').addEventListener('click', reset);
+  document.getElementById('download').addEventListener('click', () => {
+    if (!report) return;
+    const data = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(data);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'openomicsbench-demo-report.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  reset();
+}
+
+if (typeof document !== 'undefined') attachDemo();

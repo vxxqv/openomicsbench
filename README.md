@@ -14,6 +14,8 @@ If OpenOmicsBench helps your work, please [star the repository](https://github.c
 
 OpenOmicsBench is a compact benchmark collection and local toolkit for bioinformatics software testing, method checks and teaching. The v15 collection contains 16 certified bulk RNA-seq objects, six sourced single-cell RNA-seq cases from one CellBench study, seven deterministic sequence and classification fixtures, a separate synthetic single-cell fixture, a genomic peak-calling fixture, strict local tools, and a CI-ready evaluation system. [Browse the collection](https://vxxqv.github.io/openomicsbench/) before installing.
 
+[Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
+
 ## Try one RNA-seq study
 
 `rnaseq-005` is a paired prostate tumour and adjacent non-tumour study. After [installing the package](#install), export its compact input pack and check the design:
