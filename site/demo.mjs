@@ -77,10 +77,13 @@ function downloadFile(text, type, filename) {
 }
 
 function attachDemo() {
+  const editor = document.getElementById('result-inputs');
   const form = document.getElementById('benchmark-form');
   const fields = Object.fromEntries(Object.keys(examples).map(id => [id, document.getElementById(id)]));
   const message = document.getElementById('message');
   const results = document.getElementById('results');
+  const resultsTitle = document.getElementById('results-title');
+  const context = document.getElementById('report-context');
   const metrics = document.getElementById('metrics');
   let report = null;
   const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
@@ -115,34 +118,44 @@ function attachDemo() {
     results.hidden = false;
   }
 
-  function run() {
+  function run(source) {
     try {
       report = compare(fields.reference.value, fields.first.value, fields.second.value);
     } catch (error) {
       results.hidden = true;
       report = null;
       message.textContent = error.message;
-      return;
+      return false;
     }
+    message.textContent = '';
+    const count = report.reference.length;
+    context.textContent = source + ' · ' + count + (count === 1 ? ' reference ID' : ' reference IDs');
     render();
-    message.textContent = 'Compared both result lists against ' + report.reference.length + ' reference IDs.';
+    return true;
+  }
+
+  function showReport() {
+    editor.open = false;
+    resultsTitle.focus();
   }
 
   function reset() {
     for (const [id, values] of Object.entries(examples)) fields[id].value = values.join('\n');
-    run();
+    return run('Worked example');
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    run();
+    if (run('Current inputs')) showReport();
   });
   form.addEventListener('input', () => {
     report = null;
     results.hidden = true;
     message.textContent = 'Compare results to score your changes.';
   });
-  document.getElementById('reset').addEventListener('click', reset);
+  document.getElementById('reset').addEventListener('click', () => {
+    if (reset()) showReport();
+  });
   document.getElementById('download').addEventListener('click', () => {
     if (report) downloadFile(JSON.stringify(report, null, 2) + '\n', 'application/json', 'openomicsbench-demo-report.json');
   });
