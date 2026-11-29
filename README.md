@@ -430,6 +430,8 @@ Verify an evaluation evidence crate without extracting it:
 omicsbench evidence verify reports/evaluation-evidence.zip
 ```
 
+Crates with an `inputs/results.json` index can [replay the saved evaluation](docs/benchmark-suites.md#replay-an-archived-evaluation) from the archived files and column mappings.
+
 ## Portable bundles
 
 Create a deterministic ZIP containing selected benchmarks, their manifests, declared files and the project licence material:
