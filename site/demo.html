@@ -23,35 +23,37 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap workbench">
+  <main id="main" class="wrap workbench" tabindex="-1">
     <h1>Compare benchmark results</h1>
-    <p class="lead">Score two sets of result IDs against the same reference. Try the example, then edit any list. Scoring runs in your browser.</p>
+    <p class="lead">See how two methods score against the same reference. Open the editor to try your own IDs. Scoring runs in your browser.</p>
     <noscript><p>Enable JavaScript to compare results in the browser.</p></noscript>
-    <form id="benchmark-form">
-      <p id="input-guide" class="hint">Use one case-sensitive ID per line. Leave a result list empty to score zero calls.</p>
-      <div class="input-grid">
-        <label>Reference IDs
-          <textarea id="reference" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
-        </label>
-        <label>Method A result IDs
-          <textarea id="first" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
-        </label>
-        <label>Method B result IDs
-          <textarea id="second" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
-        </label>
-      </div>
-      <div class="workbench-actions">
-        <button class="button primary" type="submit">Compare results</button>
-        <button class="button secondary" id="reset" type="button">Restore example</button>
-      </div>
-      <p id="message" class="hint" role="status"></p>
-    </form>
+    <details id="result-inputs" class="result-inputs">
+      <summary>Edit reference and result IDs</summary>
+      <form id="benchmark-form">
+        <p id="input-guide" class="hint">Use one case-sensitive ID per line. Leave a result list empty to score zero calls.</p>
+        <div class="input-grid">
+          <label>Reference IDs
+            <textarea id="reference" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
+          </label>
+          <label>Method A result IDs
+            <textarea id="first" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
+          </label>
+          <label>Method B result IDs
+            <textarea id="second" maxlength="50000" rows="8" spellcheck="false" aria-describedby="input-guide"></textarea>
+          </label>
+        </div>
+        <div class="workbench-actions">
+          <button class="button primary" type="submit">Compare results</button>
+          <button class="button secondary" id="reset" type="button">Restore example</button>
+        </div>
+        <p id="message" class="hint" role="status"></p>
+      </form>
+    </details>
     <section id="results" class="report" aria-labelledby="results-title" hidden>
       <div class="report-heading">
-        <h2 id="results-title">Score report</h2>
-        <div class="workbench-actions">
-          <button class="button secondary" id="download-summary" type="button">Download CSV summary</button>
-          <button class="button secondary" id="download" type="button">Download JSON report</button>
+        <div>
+          <h2 id="results-title" tabindex="-1" aria-describedby="report-context">Score report</h2>
+          <p id="report-context" class="hint report-context"></p>
         </div>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Score comparison">
@@ -65,6 +67,10 @@
       <div class="details-grid">
         <details><summary>Inspect Method A</summary><div id="first-details"></div></details>
         <details><summary>Inspect Method B</summary><div id="second-details"></div></details>
+      </div>
+      <div class="workbench-actions">
+        <button class="button secondary" id="download-summary" type="button">Download CSV summary</button>
+        <button class="button secondary" id="download" type="button">Download JSON report</button>
       </div>
     </section>
     <p class="next-step">Have proportions as well as labels? <a href="abundance.html">Try the abundance demo</a>, or see the <a href="assess.html">assay guides</a> for native formats and quality checks.</p>

@@ -14,6 +14,13 @@
 .workbench h2 { font-size: clamp(24px, 3vw, 34px); }
 .hint { color: var(--muted); font-size: .92rem; }
 
+.result-inputs { border: 1px solid var(--line); }
+.result-inputs > summary { padding: .65rem .8rem; background: var(--wash); cursor: pointer; font-weight: 700; }
+.result-inputs > form { padding-inline: .8rem; }
+#message:empty { margin: 0; }
+.report-context { margin: .25rem 0 0; }
+#results-title:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
 .input-grid, .details-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
