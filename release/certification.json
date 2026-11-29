@@ -1,7 +1,7 @@
 {
   "scope": "v15_collection",
-  "software_version": "15.0.0",
-  "decision": "GO",
+  "software_version": "15.1.0",
+  "decision": "NO-GO",
   "preflight": "PASS",
   "certified_biological_objects": 16,
   "certified_sequence_objects": 7,
@@ -12,5 +12,10 @@
   "redistributable_pockets": 16,
   "design_archetypes": 16,
   "blockers": [],
-  "deferred_publication_gates": []
+  "deferred_publication_gates": [
+    "version_doi",
+    "external_user_trial",
+    "post_upload_verification",
+    "pypi_verification"
+  ]
 }
