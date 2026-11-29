@@ -4,6 +4,12 @@ Use `omicsbench taxon assess` to compare two abundance tables for the same sampl
 Supply a reference with the expected composition and a prediction with the observed composition.
 The result quantifies agreement with the reference you supply.
 
+The [browser demo](https://vxxqv.github.io/openomicsbench/abundance.html) uses the
+same scorer and lets you switch between four examples. The examples use one
+reference with fictional identifiers to show exact agreement, shifted proportions,
+a missing label, and a fully unclassified prediction. Download both tables and
+their JSON report to reproduce each comparison.
+
 ## Run the example
 
 From a checkout that includes this command, install OpenOmicsBench and run the

@@ -16,6 +16,8 @@ OpenOmicsBench is a compact benchmark collection and local toolkit for bioinform
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
 
+[Explore the abundance demo](https://vxxqv.github.io/openomicsbench/abundance.html) to see how label recovery and abundance agreement differ. Each example includes downloadable tables, a JSON report, and a link you can share.
+
 [View the release scorecard](https://vxxqv.github.io/openomicsbench/scorecard.html) for GitHub stars, uploaded asset downloads by version and daily history. [How counts are collected](docs/release-scorecard.md).
 
 ## Try one RNA-seq study
