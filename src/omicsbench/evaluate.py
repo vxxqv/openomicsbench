@@ -29,6 +29,7 @@ PEPTIDE_SUFFIXES = (".peptides.tsv", ".peptides.tsv.gz")
 SINGLE_CELL_SUFFIXES = (".cells.tsv", ".cells.tsv.gz", ".cells.csv", ".cells.csv.gz")
 INTERVAL_SUFFIXES = (".peaks.bed", ".peaks.bed.gz", ".narrowPeak", ".narrowPeak.gz")
 TAXONOMY_SUFFIXES = (".taxonomy.tsv", ".taxonomy.tsv.gz", ".tsv", ".tsv.gz", ".kraken", ".kraken.gz")
+EVALUATION_FINGERPRINT = "openomicsbench-evaluation-v2"
 
 
 class MethodReceipt(StrictModel):
@@ -74,6 +75,25 @@ def _receipt_identity(receipt: dict | None) -> dict | None:
     if receipt is None:
         return None
     return {key: value for key, value in receipt.items() if key not in {"path", "sha256"}}
+
+
+def evaluation_fingerprint(results: list[dict], receipt: dict | None, *, package_version: str) -> str:
+    return _content_fingerprint({
+        "contract": EVALUATION_FINGERPRINT,
+        "package_version": package_version,
+        "method": _receipt_identity(receipt),
+        "benchmarks": [
+            {
+                "id": item["id"],
+                "assay": item["assay"],
+                "comparator": item["comparator"],
+                "benchmark_manifest_sha256": item["benchmark_manifest_sha256"],
+                "input_sha256": item.get("input_sha256"),
+                "input_contract": item.get("input_contract"),
+            }
+            for item in results
+        ],
+    })
 
 
 def _candidate_files(directory: Path, dataset_id: str, suffixes: tuple[str, ...]) -> list[Path]:
@@ -205,27 +225,12 @@ def evaluate_suite(
             })
     summary = _summary(results)
     summary["assays"] = _assay_summary(results)
-    fingerprint = _content_fingerprint({
-        "contract": "openomicsbench-evaluation-v2",
-        "package_version": __version__,
-        "method": _receipt_identity(receipt),
-        "benchmarks": [
-            {
-                "id": item["id"],
-                "assay": item["assay"],
-                "comparator": item["comparator"],
-                "benchmark_manifest_sha256": item["benchmark_manifest_sha256"],
-                "input_sha256": item.get("input_sha256"),
-                "input_contract": item.get("input_contract"),
-            }
-            for item in results
-        ],
-    })
+    fingerprint = evaluation_fingerprint(results, receipt, package_version=__version__)
     return {
         "operation": "evaluate",
         "package_version": __version__,
         "run_fingerprint": fingerprint,
-        "fingerprint_contract": "openomicsbench-evaluation-v2",
+        "fingerprint_contract": EVALUATION_FINGERPRINT,
         "selection": {"ids": dataset_ids or [], "default": "all comparable benchmarks"},
         "results_directory": str(directory),
         "result_manifest": manifest_info,

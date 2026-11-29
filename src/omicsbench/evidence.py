@@ -12,7 +12,7 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 
 from . import __version__
-from .evaluate import evaluate_suite
+from .evaluate import EVALUATION_FINGERPRINT, evaluate_suite, evaluation_fingerprint
 from .results import MANIFEST_NAME, RESULT_SUFFIXES, ResultEntry, ResultManifest, result_suffix
 from .suite import csv_report, html_report
 
@@ -358,7 +358,7 @@ def _evaluated_metrics(report: dict) -> list[tuple]:
     return outcome
 
 
-def replay_evidence_crate(root: Path, path: Path) -> dict:
+def replay_evidence_crate(root: Path, path: Path, *, compare_versions: bool = False) -> dict:
     """Re-evaluate a complete single-method crate from its verified result bytes."""
     path = Path(path)
     with _open_archive(path) as archive, TemporaryDirectory(prefix="omicsbench-replay-") as temporary:
@@ -366,10 +366,13 @@ def replay_evidence_crate(root: Path, path: Path) -> dict:
         manifest = _replay_manifest(saved)
         if manifest is None:
             raise ValueError(f"{path}: replay requires a complete single-method evaluation")
-        if saved.get("package_version") != __version__:
-            version = saved.get("package_version", "unknown")
+        version = saved.get("package_version")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError(f"{path}: missing or invalid recorded OpenOmicsBench version")
+        cross_version = version != __version__
+        if cross_version and not compare_versions:
             raise ValueError(f"{path}: replay requires OpenOmicsBench {version}, but this version is {__version__}")
-        if saved.get("fingerprint_contract") != "openomicsbench-evaluation-v2":
+        if saved.get("fingerprint_contract") != EVALUATION_FINGERPRINT:
             raise ValueError(f"{path}: unrecognized evaluation fingerprint contract")
         fingerprint = saved.get("run_fingerprint")
         if not isinstance(fingerprint, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", fingerprint):
@@ -403,17 +406,28 @@ def replay_evidence_crate(root: Path, path: Path) -> dict:
         replayed = evaluate_suite(root, directory, ids, detail_limit=0)
 
     matched = {
-        "run_fingerprint": replayed["run_fingerprint"] == fingerprint,
         "summary": replayed["summary"] == saved.get("summary"),
         "benchmark_metrics": _evaluated_metrics(replayed) == _evaluated_metrics(saved),
     }
+    comparison = {"comparison_mode": "same_version"}
+    if cross_version:
+        archived = evaluation_fingerprint(saved["results"], saved.get("method"), package_version=version)
+        if archived != fingerprint:
+            raise ValueError(f"{path}: recorded fingerprint does not match the archived evaluation fields")
+        comparable = evaluation_fingerprint(replayed["results"], replayed["method"], package_version=version)
+        matched["fingerprint_at_recorded_version"] = comparable == fingerprint
+        comparison = {"comparison_mode": "cross_version", "fingerprint_at_recorded_version": comparable}
+    else:
+        matched["run_fingerprint"] = replayed["run_fingerprint"] == fingerprint
     return {
         "status": "pass" if all(matched.values()) else "mismatch",
         "operation": "replay_evidence",
         "path": str(path),
         "package_version": __version__,
+        "recorded_package_version": version,
         "recorded_run_fingerprint": fingerprint,
         "replayed_run_fingerprint": replayed["run_fingerprint"],
         "matches": matched,
         "evaluation": replayed["summary"],
+        **comparison,
     }
