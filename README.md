@@ -411,6 +411,9 @@ omicsbench suite trend \
 
 Trend reports preserve each source fingerprint, method receipt, resource measurements, pass rate and per-benchmark metric history.
 
+Use `suite compare-runs` to pair two evaluation reports against the same
+reference versions and catch regressions after a pipeline update. [Run the paired example](docs/benchmark-suites.md#compare-two-runs-against-the-same-references).
+
 Use a previously accepted report as a regression baseline:
 
 ```sh

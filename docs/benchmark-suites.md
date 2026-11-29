@@ -176,6 +176,38 @@ Run entries are ordered from earliest to latest. Each input must be a fingerprin
 
 The multi-assay leaderboard ranks methods by passed cases, failed cases and method name. Assay summaries, runtime and peak memory remain visible, but metrics from different assays are not pooled.
 
+## Compare two runs against the same references
+
+Keep the JSON from an accepted `suite evaluate` run. Evaluate the next pipeline
+version on the same cases, then use `suite compare-runs` to inspect each change.
+The bundled example reports use two fictional interval scores and fixed
+placeholder reference digests so you can try the comparison without other files.
+Run the example from the checkout that contains it.
+
+```sh
+python -m pip install -e .
+omicsbench suite compare-runs examples/paired-runs/accepted.json examples/paired-runs/candidate.json \
+  --absolute-tolerance 0.02 --json build/paired-comparison.json
+```
+
+The mean score across the two cases rises by 0.01, and the second case drops by
+0.06. The command writes both changes to the report and exits with status 2
+because the drop exceeds the tolerance.
+
+Cases pair only when the ID, assay, comparator and reference manifest SHA-256
+agree. A missing baseline case, a changed or unverified manifest, a lost
+baseline metric, a status change to failure, or a metric decrease beyond the
+tolerance fails the check. Candidate-only cases are listed separately and skipped.
+Use the same reference checkout when rerunning older reports that lack a digest.
+
+The JSON groups signed deltas by assay, comparator and metric. Each group
+reports the mean, range and number of contributing pairs. With at least two
+pairs it also shows the central 95% of 1,000 resampled mean deltas, using a
+fixed seed. The interval describes sensitivity to resampling the included cases.
+Related cases and small benchmark suites limit how broadly the result applies.
+Use `suite gate` to enforce minimum quality and resource requirements on the
+candidate by itself.
+
 ## Check for regressions
 
 ```sh

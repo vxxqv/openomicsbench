@@ -1,0 +1,29 @@
+{
+  "operation": "evaluate",
+  "results": [
+    {
+      "id": "example-a",
+      "assay": "example",
+      "comparator": "interval_overlap",
+      "benchmark_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "details": {
+        "metrics": {
+          "interval_f1": 0.77
+        }
+      }
+    },
+    {
+      "id": "example-b",
+      "assay": "example",
+      "comparator": "interval_overlap",
+      "benchmark_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "pass",
+      "details": {
+        "metrics": {
+          "interval_f1": 0.81
+        }
+      }
+    }
+  ]
+}

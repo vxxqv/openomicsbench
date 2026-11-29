@@ -14,6 +14,7 @@ from .assays import build_plan, get_profile, list_profiles
 from .suite import compare_suite, validate_suite, write_reports
 from .matrix import compare_matrix, parse_method
 from .regression import compare_reports
+from .paired_runs import compare_runs
 from .bundle import create_bundle, verify_bundle
 from .validate import validate
 from .variants import compare_variants
@@ -237,6 +238,10 @@ def main():
     suite_regress.add_argument("candidate", type=Path, help="Candidate JSON suite report to check.")
     suite_regress.add_argument("--absolute-tolerance", type=float, default=0.0, help="Largest permitted absolute decrease in a tracked metric.")
     suite_regress.add_argument("--allow-missing", action="store_true", help="Do not fail when a baseline case is absent from the candidate.")
+    suite_paired = suite_sub.add_parser("compare-runs", help="Compare paired evaluations against the same benchmark references.")
+    suite_paired.add_argument("baseline", type=Path, help="Previously accepted suite evaluate JSON report.")
+    suite_paired.add_argument("candidate", type=Path, help="New suite evaluate JSON report.")
+    suite_paired.add_argument("--absolute-tolerance", type=float, default=0.0, help="Largest permitted absolute decrease in a tracked metric.")
     suite_gate = suite_sub.add_parser("gate", help="Apply a versioned quality and resource policy to an evaluation report.")
     suite_gate.add_argument("report", type=Path, help="JSON report produced by suite evaluate.")
     suite_gate.add_argument("policy", type=Path, help="JSON gate policy with coverage, metric and resource requirements.")
@@ -258,7 +263,7 @@ def main():
     suite_discover.add_argument("--force", action="store_true", help="Replace an existing results.json with --write.")
     for command in (suite_validate, suite_compare, suite_evaluate, suite_matrix, suite_evaluate_matrix):
         command.add_argument("--id", action="append", default=[], help="Benchmark ID to include. Repeat to select several; omit to run all eligible benchmarks.")
-    for command in (suite_validate, suite_compare, suite_evaluate, suite_index, suite_matrix, suite_evaluate_matrix, suite_regress, suite_gate, suite_trend):
+    for command in (suite_validate, suite_compare, suite_evaluate, suite_index, suite_matrix, suite_evaluate_matrix, suite_regress, suite_paired, suite_gate, suite_trend):
         command.add_argument("--json", type=Path, help="Write the complete report as JSON.")
         command.add_argument("--markdown", type=Path, help="Write a concise Markdown report.")
         command.add_argument("--junit", type=Path, help="Write a JUnit XML report for CI systems.")
@@ -403,6 +408,8 @@ def main():
                 out = evaluate_matrix(args.root, [parse_method(value) for value in args.method], args.id, args.detail_limit)
             elif args.suite_command == "regress":
                 out = compare_reports(args.baseline, args.candidate, args.absolute_tolerance, args.allow_missing)
+            elif args.suite_command == "compare-runs":
+                out = compare_runs(args.baseline, args.candidate, args.absolute_tolerance)
             elif args.suite_command == "gate":
                 out = evaluate_policy(args.report, args.policy)
             else:
