@@ -269,6 +269,19 @@ omicsbench taxon compare sequence-007 assignments.kraken
 
 For a small exact-match teaching example, `omicsbench taxon classify reference.fasta reads_R1.fastq reads_R2.fastq calls.tsv` writes canonical assignments when reference IDs follow `mock_taxon_<code>`. It assigns `0` when neither mate identifies a unique reference. This narrow tool tests file handling and scoring; it is not a metagenomic classifier for biological samples.
 
+## Abundance assessment
+
+Compare two abundance tables at each supplied taxonomic rank. The JSON report shows
+which identifiers match, how much the proportions differ, and the explicitly
+reported unclassified fraction.
+
+```sh
+omicsbench taxon assess examples/taxonomy-abundance/reference.tsv examples/taxonomy-abundance/prediction.tsv
+```
+
+See the [abundance assessment guide](docs/abundance-assessment.md) for the example,
+input formats, and report fields.
+
 ## Benchmark suites
 
 Validate the complete installed collection and save reports that can be attached to a CI run:
