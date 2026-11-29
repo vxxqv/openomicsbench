@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - run: node --test tests/browser-demo.test.mjs tests/release-scorecard.test.mjs
+      - run: node --test tests/browser-demo.test.mjs tests/release-scorecard.test.mjs tests/abundance-demo.test.mjs
       - run: python -c "from omicsbench import Collection; c = Collection(); assert len(c.list(assay='bulk_rna_seq', status='validated', kind='real')) == 16; assert c.get('rnaseq-014').file(role='effects', tier='expected').is_file()"
       - run: python scripts/build_catalog.py
       - run: git diff --exit-code -- datasets/sequences datasets/singlecell datasets/intervals catalog figures/v1-fidelity.svg site/collection.js

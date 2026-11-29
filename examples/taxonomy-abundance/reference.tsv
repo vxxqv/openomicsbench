@@ -1,0 +1,6 @@
+rank	taxon_id	abundance
+genus	group-a	70
+genus	group-b	30
+species	example-a	80
+species	example-b	20
+species	0	25

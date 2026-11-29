@@ -30,6 +30,10 @@ jobs:
           mkdir -p build/pages
           cp site/*.html site/*.css site/*.js site/*.mjs build/pages/
           cp catalog/collection.json build/pages/collection.json
+      - name: Score abundance demo examples
+        env:
+          PYTHONPATH: src
+        run: python scripts/build_abundance_demo.py build/pages
       - name: Capture release scorecard
         env:
           GITHUB_TOKEN: ${{ github.token }}

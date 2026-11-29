@@ -16,6 +16,8 @@ OpenOmicsBench is a compact benchmark collection and local toolkit for bioinform
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
 
+[Explore the abundance demo](https://vxxqv.github.io/openomicsbench/abundance.html) to see how label recovery and abundance agreement differ. Each example includes downloadable tables, a JSON report, and a link you can share.
+
 [View the release scorecard](https://vxxqv.github.io/openomicsbench/scorecard.html) for GitHub stars, uploaded asset downloads by version and daily history. [How counts are collected](docs/release-scorecard.md).
 
 ## Try one RNA-seq study
@@ -268,6 +270,19 @@ omicsbench taxon compare sequence-007 assignments.kraken
 ```
 
 For a small exact-match teaching example, `omicsbench taxon classify reference.fasta reads_R1.fastq reads_R2.fastq calls.tsv` writes canonical assignments when reference IDs follow `mock_taxon_<code>`. It assigns `0` when neither mate identifies a unique reference. This narrow tool tests file handling and scoring; it is not a metagenomic classifier for biological samples.
+
+## Abundance assessment
+
+Compare two abundance tables at each supplied taxonomic rank. The JSON report shows
+which identifiers match, how much the proportions differ, and the explicitly
+reported unclassified fraction.
+
+```sh
+omicsbench taxon assess examples/taxonomy-abundance/reference.tsv examples/taxonomy-abundance/prediction.tsv
+```
+
+See the [abundance assessment guide](docs/abundance-assessment.md) for the example,
+input formats, and report fields.
 
 ## Benchmark suites
 

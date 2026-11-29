@@ -31,6 +31,7 @@ from .anndata_adapter import export_h5ad
 from .intervals import compare_intervals, summarize_intervals
 from .interval_assessment import assess_intervals
 from .taxonomy import classify_exact, compare_taxonomy
+from .taxonomy_assessment import assess_abundance
 from .demo import create_demo
 from .workspace import prepare_workspace, verify_workspace, grade_workspace
 from .discovery import discover_workspace_results
@@ -183,7 +184,7 @@ def main():
     interval_assess.add_argument("--qc-json", type=Path)
     interval_assess.add_argument("--idr-json", type=Path)
     interval_assess.add_argument("--reciprocal-overlap", type=float, default=0.5)
-    taxon = sub.add_parser("taxon", help="Classify against mock references or score read-level taxonomy assignments.")
+    taxon = sub.add_parser("taxon", help="Work with mock taxonomy assignments and abundance tables.")
     taxon_sub = taxon.add_subparsers(dest="taxon_command", required=True)
     taxon_classify = taxon_sub.add_parser("classify", help="Exact-match paired reads against project-local mock references.")
     taxon_classify.add_argument("reference", type=Path, help="FASTA with mock_taxon_<code> sequence IDs.")
@@ -195,6 +196,12 @@ def main():
     taxon_compare.add_argument("id", help="Benchmark ID with a read-level taxonomy truth set.")
     taxon_compare.add_argument("results", type=Path, help="Assignment TSV or standard five-column Kraken output, optionally gzip-compressed.")
     taxon_compare.add_argument("--detail-limit", type=int, default=20)
+    taxon_assess = taxon_sub.add_parser("assess", help="Compare abundance tables by taxonomic rank.")
+    taxon_assess.add_argument("reference", type=Path, help="Reference TSV with rank, taxon_id and abundance columns.")
+    taxon_assess.add_argument("prediction", type=Path, help="Prediction TSV or Bracken abundance output.")
+    taxon_assess.add_argument("--prediction-format", choices=["tsv", "bracken"], default="tsv")
+    taxon_assess.add_argument("--rank", action="append", help="Rank to assess. Repeat for multiple ranks. Defaults to all reference ranks.")
+    taxon_assess.add_argument("--detail-limit", type=int, default=20, help="Maximum abundance differences to list per rank.")
     assay = sub.add_parser("assay", help="Inspect sequencing assay profiles and build local command plans.")
     assay_sub = assay.add_subparsers(dest="assay_command", required=True)
     assay_sub.add_parser("list", help="List supported assay profiles.")
@@ -352,6 +359,10 @@ def main():
         elif args.command == "taxon":
             if args.taxon_command == "classify":
                 out = classify_exact(args.reference, args.read1, args.read2, args.output, args.force)
+            elif args.taxon_command == "assess":
+                out = assess_abundance(args.reference, args.prediction,
+                                       prediction_format=args.prediction_format,
+                                       ranks=tuple(args.rank or ()), detail_limit=args.detail_limit)
             else:
                 model, folder = lookup(args.root, args.id)
                 out = compare_taxonomy(model, folder, args.results, args.detail_limit)
