@@ -1,5 +1,13 @@
 # Changes
 
+## 15.1.0
+
+`omicsbench evidence replay` verifies a complete single-method evidence archive and reruns the recorded benchmark selection. It preserves custom column mappings and method metadata. With `--compare-versions`, the command can compare the recorded inputs, status, and metrics across supported package versions while retaining both native run fingerprints. [Evidence replay instructions](docs/benchmark-suites.md#replay-an-archived-evaluation)
+
+`omicsbench suite compare-runs` compares paired evaluations against matching reference manifests and applies a caller-supplied tolerance to tracked metric decreases. `omicsbench taxon assess` compares taxon presence and relative abundance at supplied ranks. [Paired runs](docs/benchmark-suites.md#compare-two-runs-against-the-same-references) · [Abundance assessment](docs/abundance-assessment.md)
+
+The browser demo can reopen a saved JSON report and recalculate the scores. The downstream GitHub Actions starter shows how to keep a synthetic evaluation's reports when its checks fail. Benchmark data and existing scoring thresholds carry forward from 15.0.0. [Downstream CI starter](integrations/github-actions/README.md)
+
 ## 15.0.0
 
 Six sourced single-cell RNA-seq cases from the CellBench study expand the catalog to 31 objects. Three platforms and three technical plates are represented; all six cases come from one study and are not independent cohorts. Counts, cell labels, source hashes, reference-identifier checks, transformations and reuse notices are recorded for each case. A separate five-line source was audited but withheld because its feature naming did not meet this release's reference rule.

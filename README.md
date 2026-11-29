@@ -52,6 +52,8 @@ omicsbench demo my-first-run
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
+To use the 15.1.0 evidence replay command, install this checkout with `python -m pip install .`. [Replay an archived evaluation](docs/benchmark-suites.md#replay-an-archived-evaluation).
+
 To install the earlier release from Bioconda, run `conda install bioconda::openomicsbench=13.0.1`.
 
 List and validate the bundled benchmarks:
