@@ -10,13 +10,16 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from . import __version__
-from .results import result_suffix
+from .results import MANIFEST_NAME, ResultEntry, ResultManifest, result_suffix
 from .suite import csv_report, html_report
 
 
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 SAFE_METHOD = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
 REQUIRED = {"report.json", "report.csv", "report.html", "ro-crate-metadata.json", "checksums.sha256"}
+REPLAY_MANIFEST = f"inputs/{MANIFEST_NAME}"
+REPLAY_METHOD = "inputs/method.json"
+REPLAY_METADATA = {REPLAY_MANIFEST, REPLAY_METHOD}
 
 
 def _sha256(data: bytes) -> str:
@@ -101,6 +104,44 @@ def _portable_report(report: dict) -> tuple[dict, dict[str, bytes]]:
     return portable, files
 
 
+def _replay_manifest(report: dict) -> ResultManifest | None:
+    results = report.get("results")
+    if report["operation"] != "evaluate" or not results or any(
+        not item.get("input") or not item.get("input_sha256") or "columns" not in (item.get("input_contract") or {})
+        for item in results
+    ):
+        return None
+    entries = [
+        ResultEntry(
+            benchmark_id=item["id"],
+            path=PurePosixPath(item["input"]).relative_to("inputs").as_posix(),
+            sha256=item["input_sha256"],
+            columns=item["input_contract"]["columns"],
+        )
+        for item in results
+    ]
+    return ResultManifest(schema_version="1.0", results=entries)
+
+
+def _check_replay_hashes(report: dict, manifest: ResultManifest, checksums: dict[str, str]) -> None:
+    for entry in manifest.results:
+        name = f"inputs/{entry.path}"
+        if checksums.get(name) != entry.sha256:
+            raise ValueError(f"{name}: SHA-256 differs from the evaluated result")
+    producer_manifest = report.get("result_manifest")
+    if producer_manifest:
+        checksum = producer_manifest.get("sha256")
+        if not checksum or checksums.get(MANIFEST_NAME) != checksum:
+            raise ValueError("producer result manifest SHA-256 differs from the evaluation")
+    receipt = report.get("method")
+    if receipt:
+        checksum = receipt.get("sha256")
+        if not checksum or checksums.get("method.json") != checksum or checksums.get(REPLAY_METHOD) != checksum:
+            raise ValueError("replay method receipt SHA-256 differs from the evaluation")
+    elif REPLAY_METHOD in checksums:
+        raise ValueError("replay method receipt is absent from the evaluation")
+
+
 def _media_type(name: str) -> str:
     lower = name.lower()
     if lower.endswith(".json"):
@@ -168,11 +209,21 @@ def create_evidence_crate(report: dict, output: Path, force: bool = False) -> di
     if output.exists() and not force:
         raise ValueError(f"{output}: output already exists; use --force to replace it")
     portable, files = _portable_report(report)
+    replay = _replay_manifest(portable)
+    if replay is not None:
+        if REPLAY_METADATA.intersection(files):
+            raise ValueError("a submitted result collides with replay metadata")
+        files[REPLAY_MANIFEST] = (replay.model_dump_json(indent=2) + "\n").encode("utf-8")
+        if "method.json" in files:
+            files[REPLAY_METHOD] = files["method.json"]
     files["report.json"] = (json.dumps(portable, indent=2, allow_nan=False) + "\n").encode("utf-8")
     files["report.csv"] = csv_report(portable).encode("utf-8")
     files["report.html"] = html_report(portable).encode("utf-8")
     files["ro-crate-metadata.json"] = _crate_metadata(files, portable)
-    checksum_lines = [f"{_sha256(data)}  {name}" for name, data in sorted(files.items())]
+    checksums = {name: _sha256(data) for name, data in sorted(files.items())}
+    if replay is not None:
+        _check_replay_hashes(portable, replay, checksums)
+    checksum_lines = [f"{checksum}  {name}" for name, checksum in checksums.items()]
     files["checksums.sha256"] = ("\n".join(checksum_lines) + "\n").encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".tmp")
@@ -187,7 +238,7 @@ def create_evidence_crate(report: dict, output: Path, force: bool = False) -> di
     return {
         "path": str(output),
         "files": len(files),
-        "inputs": sum(name.startswith("inputs/") for name in files),
+        "inputs": sum(name.startswith("inputs/") and name not in REPLAY_METADATA for name in files),
         "bytes": len(data),
         "sha256": _sha256(data),
         "format": "RO-Crate 1.3 compatible ZIP",
@@ -244,6 +295,11 @@ def verify_evidence_crate(path: Path) -> dict:
         report = _read_json(archive, "report.json")
         if report.get("operation") not in {"evaluate", "evaluate_matrix"} or not isinstance(report.get("results"), list):
             raise ValueError(f"{path}: unsupported evaluation report")
+        if REPLAY_MANIFEST in members:
+            replay = ResultManifest.model_validate(_read_json(archive, REPLAY_MANIFEST))
+            if replay != _replay_manifest(report):
+                raise ValueError(f"{path}: replay manifest differs from the evaluation report")
+            _check_replay_hashes(report, replay, expected)
         workspace = report.get("workspace")
         if workspace:
             if workspace.get("path") != "workspace.json" or "workspace.json" not in names:
@@ -262,7 +318,7 @@ def verify_evidence_crate(path: Path) -> dict:
         "path": str(path),
         "operation": report["operation"],
         "files": len(names),
-        "inputs": sum(name.startswith("inputs/") for name in names),
+        "inputs": sum(name.startswith("inputs/") and name not in REPLAY_METADATA for name in names),
         "bytes": len(data),
         "sha256": _sha256(data),
         "ro_crate": "1.3",
