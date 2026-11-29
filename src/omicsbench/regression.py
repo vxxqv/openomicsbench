@@ -57,6 +57,8 @@ def _measurements(item: dict) -> dict[str, float]:
         return {}
     metrics = details.get("metrics", {})
     genes = details.get("genes", {})
+    if not isinstance(metrics, dict) or not isinstance(genes, dict):
+        raise ValueError(f"{item.get('id', 'case')}: metrics and genes must be objects")
     values = {name: metrics.get(name) for name in TRACKED_METRICS}
     values["coverage"] = metrics.get("coverage", genes.get("coverage"))
     result = {}
@@ -67,6 +69,23 @@ def _measurements(item: dict) -> dict[str, float]:
             raise ValueError(f"{item.get('id', 'case')}: {name} must be finite")
         result[name] = float(value)
     return result
+
+
+def _case_changes(prior: dict, current: dict, tolerance: float) -> tuple[dict[str, float], list[str], list[str]]:
+    reasons = []
+    if prior.get("status") in {"pass", "skipped"} and current.get("status") == "fail":
+        reasons.append(f"status changed from {prior.get('status')} to fail")
+    old_values = _measurements(prior)
+    new_values = _measurements(current)
+    deltas = {}
+    for name in sorted(old_values.keys() & new_values.keys()):
+        delta = new_values[name] - old_values[name]
+        if not math.isfinite(delta):
+            raise ValueError(f"{prior['id']}: {name} change is outside the finite range")
+        deltas[name] = delta
+        if delta < -tolerance:
+            reasons.append(f"{name} decreased by {abs(delta):.6g}")
+    return deltas, reasons, sorted(old_values.keys() - new_values.keys())
 
 
 def compare_reports(
@@ -95,15 +114,7 @@ def compare_reports(
             candidate_status = "missing"
         else:
             candidate_status = current.get("status")
-            if prior.get("status") in {"pass", "skipped"} and candidate_status == "fail":
-                reasons.append(f"status changed from {prior.get('status')} to fail")
-            old_values = _measurements(prior)
-            new_values = _measurements(current)
-            for name in sorted(set(old_values) & set(new_values)):
-                delta = new_values[name] - old_values[name]
-                deltas[name] = delta
-                if delta < -absolute_tolerance:
-                    reasons.append(f"{name} decreased by {abs(delta):.6g}")
+            deltas, reasons, _ = _case_changes(prior, current, absolute_tolerance)
         results.append({
             "id": key,
             "status": "fail" if reasons else "pass",
