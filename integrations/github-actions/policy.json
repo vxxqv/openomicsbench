@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "name": "Synthetic single-cell clustering check",
+  "required_benchmarks": ["singlecell-001"],
+  "minimum_pass_rate": 1.0,
+  "require_method_receipt": true,
+  "metric_floors": [
+    {
+      "metric": "adjusted_rand_index",
+      "minimum": 0.9,
+      "comparator": "single_cell_clustering"
+    }
+  ]
+}

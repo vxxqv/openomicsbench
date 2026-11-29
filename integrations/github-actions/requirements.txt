@@ -1,0 +1,9 @@
+# NumPy and Pydantic match the v15 release test versions.
+# The remaining pins are their dependencies from the checked Python 3.14 install.
+annotated-types==0.8.0
+numpy==2.3.5
+pydantic==2.13.5
+pydantic-core==2.46.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+openomicsbench @ https://github.com/vxxqv/openomicsbench/releases/download/v15.0.0/openomicsbench-15.0.0-py3-none-any.whl#sha256=54d3c341858d83e5883af169d9a1ce59e7b00152b1db9e422e4f7b33458d8d70
