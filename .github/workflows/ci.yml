@@ -85,6 +85,7 @@ jobs:
           omicsbench suite gate build/evaluate.json build/policy.json --json build/gate.json --junit build/gate.xml
           omicsbench suite trend --run first=build/evaluate.json --run second=build/evaluate-copy.json --json build/trend.json --html build/trend.html
           omicsbench evidence verify build/evidence.zip
+          omicsbench evidence replay build/evidence.zip > build/replay.json
       - run: python scripts/certify_release.py --preflight
       - uses: actions/upload-artifact@v7
         if: always()

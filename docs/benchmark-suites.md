@@ -246,16 +246,26 @@ Exit status 0 means the suite completed and every required case passed. Status 2
 
 ## Replay an archived evaluation
 
-A single-method evidence archive includes `inputs/results.json` when every selected case records an evaluated file. The index points to the archived filenames and preserves the effective column mappings. The archive keeps the original producer manifest and method receipt at its root when supplied. Replay uses an exact copy of the method receipt in `inputs/`.
+A single-method evidence archive includes `inputs/results.json` when every selected case records an evaluated file. The index points to the archived filenames and preserves the effective column mappings. The archive keeps the original producer manifest and method receipt at its root when supplied. The index is accompanied by an exact copy of the method receipt in `inputs/`.
 
-For an evaluation originally run with `--id rnaseq-002`, verify and unpack the archive into a new directory, then evaluate the archived inputs:
+Use the same OpenOmicsBench version that produced the archive. To check a saved evaluation, run:
+
+```sh
+omicsbench evidence replay evidence.zip > replay.json
+```
+
+The command verifies the archive, uses the recorded benchmark selection, and recomputes the evaluation in temporary storage. The receipt compares the recorded and recomputed run fingerprints, the summary and each benchmark's status and metrics. It accepts earlier archives that recorded all result hashes and effective column mappings, including archives without the separate replay index.
+
+Exit status 0 means the recorded outcome was reproduced. This includes an evaluation whose reproduced outcome was a failure. Status 2 means the recomputed outcome differs from the recorded one. Status 1 indicates an invalid or unsupported archive or a different OpenOmicsBench version.
+
+To inspect the individual replay inputs or use a release without the replay command, verify and unpack an archive with a replay index, then evaluate its inputs. In this example the original evaluation used `--id singlecell-001`.
 
 ```sh
 omicsbench evidence verify evidence.zip
 python -m zipfile -e evidence.zip evidence-run
-omicsbench suite evaluate evidence-run/inputs --id rnaseq-002 --json replayed.json
+omicsbench suite evaluate evidence-run/inputs --id singlecell-001 --json replayed.json
 ```
 
-Use the same `package_version` and the same order of benchmark IDs from `selection.ids` in the archived `report.json`. Omit `--id` if that list is empty. Compare the replayed `run_fingerprint` with the original to check that the package version, benchmark manifests, result bytes, column mappings and method metadata match. A completed failed evaluation can also be replayed and still exits with status 2.
+Use the same order of benchmark IDs from `selection.ids` in the archived `report.json`. Omit `--id` if that list is empty. Compare the replayed `run_fingerprint` with the original to check that the package version, benchmark manifests, result bytes, column mappings and method metadata match. In this manual workflow a completed failed evaluation exits with status 2.
 
 You can verify historical archives and incomplete evaluations and review their saved reports. Matrix evidence uses the per-method layout.

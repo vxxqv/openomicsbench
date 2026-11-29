@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 import subprocess
@@ -7,7 +8,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from omicsbench.evidence import create_evidence_crate, verify_evidence_crate
+from omicsbench.evidence import create_evidence_crate, replay_evidence_crate, verify_evidence_crate
 from omicsbench.evaluate import evaluate_matrix, evaluate_suite
 from omicsbench.results import create_result_manifest
 
@@ -101,6 +102,8 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(verify_evidence_crate(evidence)["status"], "pass")
         with zipfile.ZipFile(evidence) as archive:
             self.assertNotIn("inputs/results.json", archive.namelist())
+        with self.assertRaisesRegex(ValueError, "complete single-method"):
+            replay_evidence_crate(self.collection, evidence)
 
     def test_complete_failed_result_can_be_replayed(self):
         labels = self.collection / "datasets/singlecell/singlecell-001/expected/cell-labels.tsv"
@@ -119,6 +122,9 @@ class EvidenceTests(unittest.TestCase):
         replayed = evaluate_suite(self.collection, extracted / "inputs", ids)
         self.assertEqual(replayed["run_fingerprint"], report["run_fingerprint"])
         self.assertEqual(replayed["summary"], report["summary"])
+        result = self.run_replay(evidence)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["evaluation"]["status"], "fail")
 
     def test_matrix_evidence_keeps_its_existing_layout(self):
         second = self.root / "second-results"
@@ -130,6 +136,85 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(verify_evidence_crate(evidence)["inputs"], 2)
         with zipfile.ZipFile(evidence) as archive:
             self.assertNotIn("inputs/results.json", archive.namelist())
+        with self.assertRaisesRegex(ValueError, "complete single-method"):
+            replay_evidence_crate(self.collection, evidence)
+
+    def run_replay(self, evidence):
+        return subprocess.run(
+            [sys.executable, "-m", "omicsbench", "--root", str(self.collection), "evidence", "replay", str(evidence)],
+            check=False, capture_output=True, text=True,
+        )
+
+    def make_synthetic_archive(self):
+        fixture = self.collection / "datasets/singlecell/singlecell-001/expected/cell-labels.tsv"
+        raw = fixture.read_bytes()
+        header, data = raw.split(b"\n", 1)
+        result = self.results / "native.tsv"
+        result.write_bytes(header.replace(b"cell_id", b"Barcode").replace(b"label", b"Group") + b"\n" + data)
+        (self.results / "method.json").write_text(
+            '{"schema_version":"1.0","name":"synthetic example","version":"1"}', encoding="utf-8",
+        )
+        create_result_manifest(
+            self.collection, self.results, ["singlecell-001=native.tsv"],
+            ["singlecell-001:cell_id=Barcode", "singlecell-001:label=Group"],
+        )
+        source = evaluate_suite(self.collection, self.results, ["singlecell-001"])
+        self.assertEqual(source["summary"]["status"], "pass")
+        evidence = self.root / "synthetic.zip"
+        create_evidence_crate(source, evidence)
+        return evidence, source["run_fingerprint"]
+
+    def repack(self, source, *, omit=(), report_change=None):
+        """Create a related archive with an internally consistent checksum list."""
+        with zipfile.ZipFile(source) as archive:
+            members = {
+                name: archive.read(name) for name in archive.namelist()
+                if name not in omit and name != "checksums.sha256"
+            }
+        if report_change is not None:
+            report = json.loads(members["report.json"])
+            report_change(report)
+            members["report.json"] = json.dumps(report).encode("utf-8")
+        lines = [f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in members.items()]
+        members["checksums.sha256"] = "".join(lines).encode("utf-8")
+        target = source.with_name("repacked.zip")
+        with zipfile.ZipFile(target, "w") as archive:
+            for name, data in members.items():
+                archive.writestr(name, data)
+        return target
+
+    def test_cli_replays_archives_with_or_without_the_derived_index(self):
+        evidence, fingerprint = self.make_synthetic_archive()
+        original = self.repack(evidence, omit={"inputs/results.json", "inputs/method.json"})
+        for archive in (evidence, original):
+            with self.subTest(archive=archive):
+                replay = self.run_replay(archive)
+                self.assertEqual(replay.returncode, 0, replay.stderr)
+                receipt = json.loads(replay.stdout)
+                self.assertEqual(receipt["status"], "pass")
+                self.assertEqual(receipt["replayed_run_fingerprint"], fingerprint)
+                self.assertEqual(set(receipt["matches"].values()), {True})
+
+    def test_cli_detects_recorded_metric_disagreement_after_valid_checksums(self):
+        evidence, _ = self.make_synthetic_archive()
+
+        def change_metric(report):
+            report["results"][0]["details"]["metrics"]["purity"] = 0.5
+
+        changed = self.repack(evidence, report_change=change_metric)
+        self.assertEqual(verify_evidence_crate(changed)["status"], "pass")
+        replay = self.run_replay(changed)
+        self.assertEqual(replay.returncode, 2, replay.stderr)
+        receipt = json.loads(replay.stdout)
+        self.assertEqual(receipt["status"], "mismatch")
+        self.assertEqual(receipt["matches"], {"run_fingerprint": True, "summary": True, "benchmark_metrics": False})
+
+    def test_cli_rejects_an_archive_for_a_different_package_version(self):
+        evidence, _ = self.make_synthetic_archive()
+        changed = self.repack(evidence, report_change=lambda report: report.update(package_version="1.0.0"))
+        replay = self.run_replay(changed)
+        self.assertEqual(replay.returncode, 1)
+        self.assertIn("replay requires OpenOmicsBench 1.0.0", replay.stderr)
 
     def test_changed_result_cannot_be_added_as_replay_evidence(self):
         report = evaluate_suite(self.collection, self.results, ["rnaseq-002"])

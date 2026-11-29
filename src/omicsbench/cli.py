@@ -22,7 +22,7 @@ from .variant_benchmark import benchmark_variants
 from .peptides import compare_peptides
 from .peptide_assessment import assess_peptides
 from .evaluate import evaluate_matrix, evaluate_suite
-from .evidence import create_evidence_crate, verify_evidence_crate
+from .evidence import create_evidence_crate, replay_evidence_crate, verify_evidence_crate
 from .policy import evaluate_policy
 from .trends import parse_run, trend_reports
 from .results import create_result_manifest
@@ -279,10 +279,12 @@ def main():
     bundle_create.add_argument("--force", action="store_true", help="Replace an existing bundle.")
     bundle_verify = bundle_sub.add_parser("verify", help="Verify a bundle inventory, hashes and dataset manifests.")
     bundle_verify.add_argument("archive", type=Path)
-    evidence = sub.add_parser("evidence", help="Verify a portable evaluation evidence crate.")
+    evidence = sub.add_parser("evidence", help="Verify or replay a portable evaluation evidence crate.")
     evidence_sub = evidence.add_subparsers(dest="evidence_command", required=True)
     evidence_verify = evidence_sub.add_parser("verify", help="Verify checksums, inventory, report and RO-Crate metadata.")
     evidence_verify.add_argument("archive", type=Path)
+    evidence_replay = evidence_sub.add_parser("replay", help="Recompute a complete single-method evaluation after verifying its archive.")
+    evidence_replay.add_argument("archive", type=Path)
     for command in (suite_evaluate, suite_evaluate_matrix):
         command.add_argument("--evidence", type=Path, help="Write a deterministic ZIP with the reports, submitted results and RO-Crate metadata.")
     args = p.parse_args()
@@ -372,7 +374,10 @@ def main():
                 model, folder = lookup(args.root, args.id)
                 out = compare_taxonomy(model, folder, args.results, args.detail_limit)
         elif args.command == "evidence":
-            out = verify_evidence_crate(args.archive)
+            if args.evidence_command == "replay":
+                out = replay_evidence_crate(args.root, args.archive)
+            else:
+                out = verify_evidence_crate(args.archive)
         elif args.command == "bundle":
             if args.bundle_command == "create":
                 out = create_bundle(args.root, args.output, args.id, args.assay, args.force)
@@ -445,6 +450,8 @@ def main():
             else:
                 out = validate(model,folder)
         print(json.dumps(out,indent=2,allow_nan=False))
+        if args.command == "evidence" and out["status"] == "mismatch":
+            sys.exit(2)
         if args.command == "compare" and out["status"] == "fail":
             sys.exit(2)
         if args.command == "variant" and out["status"] == "fail":
