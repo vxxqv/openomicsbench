@@ -4,6 +4,15 @@ const examples = {
   second: ['item-001', 'item-002', 'item-003', 'item-005', 'item-006', 'item-008'],
 };
 
+const summaryMetrics = [
+  ['Precision', method => method.precision, true],
+  ['Recall', method => method.recall, true],
+  ['F1', method => method.f1, true],
+  ['Matched IDs', method => method.matched.length, false],
+  ['Extra IDs', method => method.extra.length, false],
+  ['Missed IDs', method => method.missed.length, false],
+];
+
 function readIds(text, name) {
   const ids = new Set();
   if (text.length > 50000) throw new Error(name + ' exceeds 50,000 characters.');
@@ -49,6 +58,24 @@ export function compare(referenceText, firstText, secondText) {
   };
 }
 
+export function summaryCsv(report) {
+  const { first, second } = report.methods;
+  return [
+    'Metric,Method A,Method B',
+    ...summaryMetrics.map(([label, value]) => [label, value(first), value(second)].join(',')),
+  ].join('\r\n') + '\r\n';
+}
+
+function downloadFile(text, type, filename) {
+  const data = new Blob([text], { type });
+  const url = URL.createObjectURL(data);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function attachDemo() {
   const form = document.getElementById('benchmark-form');
   const fields = Object.fromEntries(Object.keys(examples).map(id => [id, document.getElementById(id)]));
@@ -57,18 +84,10 @@ function attachDemo() {
   const metrics = document.getElementById('metrics');
   let report = null;
   const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
-  const displayed = [
-    ['Precision', method => percent.format(method.precision)],
-    ['Recall', method => percent.format(method.recall)],
-    ['F1', method => percent.format(method.f1)],
-    ['Matched IDs', method => method.matched.length],
-    ['Extra IDs', method => method.extra.length],
-    ['Missed IDs', method => method.missed.length],
-  ];
 
   function render() {
     const { first, second } = report.methods;
-    const rows = displayed.map(([label, format]) => {
+    const rows = summaryMetrics.map(([label, value, isRate]) => {
       const row = document.createElement('tr');
       const heading = document.createElement('th');
       heading.scope = 'row';
@@ -76,7 +95,8 @@ function attachDemo() {
       row.append(heading);
       for (const method of [first, second]) {
         const cell = document.createElement('td');
-        cell.textContent = format(method);
+        const metric = value(method);
+        cell.textContent = isRate ? percent.format(metric) : metric;
         row.append(cell);
       }
       return row;
@@ -124,14 +144,10 @@ function attachDemo() {
   });
   document.getElementById('reset').addEventListener('click', reset);
   document.getElementById('download').addEventListener('click', () => {
-    if (!report) return;
-    const data = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
-    const url = URL.createObjectURL(data);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'openomicsbench-demo-report.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (report) downloadFile(JSON.stringify(report, null, 2) + '\n', 'application/json', 'openomicsbench-demo-report.json');
+  });
+  document.getElementById('download-summary').addEventListener('click', () => {
+    if (report) downloadFile(summaryCsv(report), 'text/csv;charset=utf-8', 'openomicsbench-demo-summary.csv');
   });
   reset();
 }
