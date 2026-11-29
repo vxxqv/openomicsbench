@@ -49,7 +49,10 @@
     <section id="results" class="report" aria-labelledby="results-title" hidden>
       <div class="report-heading">
         <h2 id="results-title">Score report</h2>
-        <button class="button secondary" id="download" type="button">Download JSON</button>
+        <div class="workbench-actions">
+          <button class="button secondary" id="download-summary" type="button">Download CSV summary</button>
+          <button class="button secondary" id="download" type="button">Download JSON report</button>
+        </div>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Score comparison">
         <table class="report-table">
@@ -58,6 +61,7 @@
         </table>
       </div>
       <p class="hint">Precision is the share of result IDs found in the reference. Recall is the share of reference IDs found in the results. F1 balances both. A metric with a zero denominator is shown as zero.</p>
+      <p class="hint">The CSV contains scores and counts. The JSON also includes the individual IDs.</p>
       <div class="details-grid">
         <details><summary>Inspect Method A</summary><div id="first-details"></div></details>
         <details><summary>Inspect Method B</summary><div id="second-details"></div></details>

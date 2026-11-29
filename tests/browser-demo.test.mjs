@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compare } from '../site/demo.mjs';
+import { compare, summaryCsv } from '../site/demo.mjs';
 
 test('exact matching preserves different precision and recall tradeoffs', () => {
   const { methods } = compare('b\nc\na', 'a\nc\nd', 'a');
@@ -26,4 +26,18 @@ test('rejects duplicate IDs, malformed IDs, oversized text and an empty referenc
   assert.throws(() => compare('a', 'a', 'two ids'), /Method B, line 1/);
   assert.throws(() => compare(' \n ', '', ''), /at least one reference ID/);
   assert.throws(() => compare('a', 'x'.repeat(50001), ''), /50,000 characters/);
+});
+
+test('exports rates and counts without the original IDs', () => {
+  const report = compare('item-a\nitem-b', 'item-a\nitem-c', '');
+  assert.equal(summaryCsv(report), [
+    'Metric,Method A,Method B',
+    'Precision,0.5,0',
+    'Recall,0.5,0',
+    'F1,0.5,0',
+    'Matched IDs,1,0',
+    'Extra IDs,1,0',
+    'Missed IDs,1,2',
+    '',
+  ].join('\r\n'));
 });
