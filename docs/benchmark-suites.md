@@ -243,3 +243,19 @@ omicsbench evidence verify evidence.zip
 The deterministic ZIP contains normalized JSON, CSV and HTML reports, the exact submitted result files, an optional result manifest and method receipt, `checksums.sha256` and an `ro-crate-metadata.json` document using the [RO-Crate 1.3 context](https://www.researchobject.org/ro-crate/specification). Submitted files use stable benchmark-based names inside the crate. Verification checks the complete member inventory, every SHA-256 digest, the evaluation report contract and the required RO-Crate root entities without extracting files.
 
 Exit status 0 means the suite completed and every required case passed. Status 2 means the suite completed with at least one failed case. Status 1 means the request itself was invalid, such as an unknown benchmark ID, an absent results directory or a protected output path.
+
+## Replay an archived evaluation
+
+A single-method evidence archive includes `inputs/results.json` when every selected case records an evaluated file. The index points to the archived filenames and preserves the effective column mappings. The archive keeps the original producer manifest and method receipt at its root when supplied. Replay uses an exact copy of the method receipt in `inputs/`.
+
+For an evaluation originally run with `--id rnaseq-002`, verify and unpack the archive into a new directory, then evaluate the archived inputs:
+
+```sh
+omicsbench evidence verify evidence.zip
+python -m zipfile -e evidence.zip evidence-run
+omicsbench suite evaluate evidence-run/inputs --id rnaseq-002 --json replayed.json
+```
+
+Use the same `package_version` and the same order of benchmark IDs from `selection.ids` in the archived `report.json`. Omit `--id` if that list is empty. Compare the replayed `run_fingerprint` with the original to check that the package version, benchmark manifests, result bytes, column mappings and method metadata match. A completed failed evaluation can also be replayed and still exits with status 2.
+
+You can verify historical archives and incomplete evaluations and review their saved reports. Matrix evidence uses the per-method layout.
