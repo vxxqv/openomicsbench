@@ -107,6 +107,8 @@ omicsbench peptide assess reference.tsv identifications.tsv --q 0.01
 
 ## Test your own results
 
+Use the [GitHub Actions starter](integrations/github-actions/README.md) to test processed single-cell labels against the installed synthetic benchmark. It saves the reports whether the gate accepts or rejects the results.
+
 Prepare a workspace for the benchmarks your pipeline supports:
 
 ```sh

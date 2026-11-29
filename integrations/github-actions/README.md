@@ -5,7 +5,7 @@ This starter checks processed cluster labels against the 90 synthetic cells in t
 ## Copy the workflow
 
 1. Copy this directory into your repository as `integrations/github-actions/`.
-2. Copy `openomicsbench-check.yml` from that directory to `.github/workflows/openomicsbench-check.yml`.
+2. Copy [the tested workflow](../../.github/workflows/openomicsbench-check.yml) to `.github/workflows/openomicsbench-check.yml` in your repository.
 3. Commit the files and open a pull request in your repository. On your default branch you can also choose **Run workflow** in the Actions tab.
 
 The workflow installs OpenOmicsBench v15.0.0 with a SHA-256-pinned wheel. NumPy and Pydantic match the release's tested versions. Their transitive dependencies are pinned for Python 3.14. [v15.0.0 release assets](https://github.com/vxxqv/openomicsbench/releases/tag/v15.0.0)
