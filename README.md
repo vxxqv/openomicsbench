@@ -12,7 +12,9 @@ Use [OpenOmicsBench 15.0.0 on PyPI](https://pypi.org/project/openomicsbench/15.0
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
-OpenOmicsBench is a compact benchmark collection and local toolkit for bioinformatics software testing, method checks and teaching. The v15 collection contains 16 certified bulk RNA-seq objects, six sourced single-cell RNA-seq cases from one CellBench study, seven deterministic sequence and classification fixtures, a separate synthetic single-cell fixture, a genomic peak-calling fixture, strict local tools, and a CI-ready evaluation system. [Browse the collection](https://vxxqv.github.io/openomicsbench/) before installing.
+OpenOmicsBench is a compact benchmark collection and local toolkit for bioinformatics software testing, method checks and teaching. The v15 web catalog has 31 entries, including 16 certified bulk RNA-seq benchmarks, six sourced single-cell RNA-seq cases from one CellBench study, seven deterministic sequence and classification fixtures, a synthetic single-cell fixture, and a genomic peak-calling fixture. [Browse the web catalog](https://vxxqv.github.io/openomicsbench/).
+
+The installed `omicsbench list` command shows 33 records. It also includes the synthetic bulk RNA-seq smoke fixture `fixture-001` and the original-source link `rnaseq-001`.
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
 
