@@ -25,7 +25,7 @@
   </header>
   <main id="main" class="wrap workbench" tabindex="-1">
     <h1>Compare benchmark results</h1>
-    <p class="lead">See how two methods score against the same reference. Open the editor to try your own IDs. Scoring runs in your browser.</p>
+    <p class="lead">See how two methods score against the same reference. Edit the IDs or reopen a saved demo report. Scoring runs in your browser.</p>
     <noscript><p>Enable JavaScript to compare results in the browser.</p></noscript>
     <details id="result-inputs" class="result-inputs">
       <summary>Edit reference and result IDs</summary>
@@ -49,6 +49,11 @@
         <p id="message" class="hint" role="status"></p>
       </form>
     </details>
+    <div class="workbench-actions">
+      <button class="button secondary" id="open-report" type="button" disabled>Open saved JSON report</button>
+      <input id="report-file" type="file" accept=".json,application/json" hidden>
+      <span id="import-status" class="hint" role="status"></span>
+    </div>
     <section id="results" class="report" aria-labelledby="results-title" hidden>
       <div class="report-heading">
         <div>
@@ -63,7 +68,7 @@
         </table>
       </div>
       <p class="hint">Precision is the share of result IDs found in the reference. Recall is the share of reference IDs found in the results. F1 balances both. A metric with a zero denominator is shown as zero.</p>
-      <p class="hint">The CSV contains scores and counts. The JSON also includes the individual IDs.</p>
+      <p class="hint">The CSV contains scores and counts. The JSON includes individual IDs and can be reopened in this demo.</p>
       <div class="details-grid">
         <details><summary>Inspect Method A</summary><div id="first-details"></div></details>
         <details><summary>Inspect Method B</summary><div id="second-details"></div></details>

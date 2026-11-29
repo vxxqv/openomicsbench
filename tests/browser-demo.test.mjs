@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compare, summaryCsv } from '../site/demo.mjs';
+import { compare, reopenReport, summaryCsv } from '../site/demo.mjs';
 
 test('exact matching preserves different precision and recall tradeoffs', () => {
   const { methods } = compare('b\nc\na', 'a\nc\nd', 'a');
@@ -40,4 +40,24 @@ test('exports rates and counts without the original IDs', () => {
     'Missed IDs,1,2',
     '',
   ].join('\r\n'));
+});
+
+test('reopens the downloaded ID sets and recalculates saved scores', () => {
+  const expected = compare('A\nB\nC', 'A\nother', '');
+  const saved = structuredClone(expected);
+  saved.methods.first.f1 = 1;
+  saved.methods.second.missed = [];
+  const { inputs, report } = reopenReport(JSON.stringify(saved));
+  assert.deepEqual(inputs, { reference: 'A\nB\nC', first: 'A\nother', second: '' });
+  assert.deepEqual(report, expected);
+});
+
+test('rejects malformed or incompatible saved reports and invalid ID sets', () => {
+  assert.throws(() => reopenReport('{'), /complete JSON report/);
+  assert.throws(() => reopenReport('{}'), /browser demo/);
+  const saved = compare('A', 'A', '');
+  saved.methods.first.extra = ['B\n'];
+  assert.throws(() => reopenReport(JSON.stringify(saved)), /invalid list of IDs/);
+  saved.methods.first.extra = ['A'];
+  assert.throws(() => reopenReport(JSON.stringify(saved)), /repeats A/);
 });
