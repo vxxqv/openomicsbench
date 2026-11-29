@@ -258,6 +258,8 @@ The command verifies the archive, uses the recorded benchmark selection, and rec
 
 Exit status 0 means the recorded outcome was reproduced. This includes an evaluation whose reproduced outcome was a failure. Status 2 means the recomputed outcome differs from the recorded one. Status 1 indicates an invalid or unsupported archive or a different OpenOmicsBench version.
 
+Use `--compare-versions` to compare an archive from another release that uses the same evaluation fingerprint contract. The JSON lists both versions and their own run fingerprints. It also computes a separate fingerprint at the recorded version. That comparison checks the benchmark manifests, result bytes, column mappings, and method identity. The recomputed summary and metrics must agree for the check to pass.
+
 To inspect the individual replay inputs or use a release without the replay command, verify and unpack an archive with a replay index, then evaluate its inputs. In this example the original evaluation used `--id singlecell-001`.
 
 ```sh
