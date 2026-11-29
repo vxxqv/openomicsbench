@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 from omicsbench.evidence import create_evidence_crate, replay_evidence_crate, verify_evidence_crate
-from omicsbench.evaluate import evaluate_matrix, evaluate_suite
+from omicsbench.evaluate import evaluate_matrix, evaluate_suite, evaluation_fingerprint
 from omicsbench.results import create_result_manifest
 
 
@@ -139,9 +139,10 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "complete single-method"):
             replay_evidence_crate(self.collection, evidence)
 
-    def run_replay(self, evidence):
+    def run_replay(self, evidence, *options, collection=None):
+        collection = collection or self.collection
         return subprocess.run(
-            [sys.executable, "-m", "omicsbench", "--root", str(self.collection), "evidence", "replay", str(evidence)],
+            [sys.executable, "-m", "omicsbench", "--root", str(collection), "evidence", "replay", str(evidence), *options],
             check=False, capture_output=True, text=True,
         )
 
@@ -215,6 +216,55 @@ class EvidenceTests(unittest.TestCase):
         replay = self.run_replay(changed)
         self.assertEqual(replay.returncode, 1)
         self.assertIn("replay requires OpenOmicsBench 1.0.0", replay.stderr)
+
+    def archive_for_other_version(self):
+        evidence, _ = self.make_synthetic_archive()
+
+        def use_earlier_version(report):
+            report["package_version"] = "14.0.0"
+            report["run_fingerprint"] = evaluation_fingerprint(
+                report["results"], report["method"], package_version=report["package_version"],
+            )
+
+        return self.repack(evidence, report_change=use_earlier_version)
+
+    def test_cross_version_comparison_preserves_both_native_fingerprints(self):
+        archive = self.archive_for_other_version()
+        result = self.run_replay(archive, "--compare-versions")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        receipt = json.loads(result.stdout)
+        self.assertEqual(receipt["comparison_mode"], "cross_version")
+        self.assertEqual(receipt["recorded_package_version"], "14.0.0")
+        self.assertNotEqual(receipt["package_version"], receipt["recorded_package_version"])
+        self.assertNotEqual(receipt["recorded_run_fingerprint"], receipt["replayed_run_fingerprint"])
+        self.assertEqual(receipt["fingerprint_at_recorded_version"], receipt["recorded_run_fingerprint"])
+        self.assertEqual(receipt["matches"], {
+            "fingerprint_at_recorded_version": True, "summary": True, "benchmark_metrics": True,
+        })
+
+    def test_cross_version_comparison_detects_a_changed_benchmark_manifest(self):
+        archive = self.archive_for_other_version()
+        relative = Path("datasets/singlecell/singlecell-001")
+        alternate = self.root / "alternate"
+        shutil.copytree(self.collection / relative, alternate / relative)
+        manifest = alternate / relative / "manifest.json"
+        manifest.write_bytes(manifest.read_bytes() + b"\n")
+        result = self.run_replay(archive, "--compare-versions", collection=alternate)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["matches"], {
+            "fingerprint_at_recorded_version": False, "summary": True, "benchmark_metrics": True,
+        })
+
+    def test_cross_version_comparison_checks_the_archived_fingerprint_fields(self):
+        archive = self.archive_for_other_version()
+
+        def change_archived_assay(report):
+            report["results"][0]["assay"] = "other_assay"
+
+        changed = self.repack(archive, report_change=change_archived_assay)
+        result = self.run_replay(changed, "--compare-versions")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("recorded fingerprint does not match the archived evaluation fields", result.stderr)
 
     def test_changed_result_cannot_be_added_as_replay_evidence(self):
         report = evaluate_suite(self.collection, self.results, ["rnaseq-002"])

@@ -285,6 +285,7 @@ def main():
     evidence_verify.add_argument("archive", type=Path)
     evidence_replay = evidence_sub.add_parser("replay", help="Recompute a complete single-method evaluation after verifying its archive.")
     evidence_replay.add_argument("archive", type=Path)
+    evidence_replay.add_argument("--compare-versions", action="store_true", help="Compare the same inputs and outcomes under a newer or older package version.")
     for command in (suite_evaluate, suite_evaluate_matrix):
         command.add_argument("--evidence", type=Path, help="Write a deterministic ZIP with the reports, submitted results and RO-Crate metadata.")
     args = p.parse_args()
@@ -375,7 +376,7 @@ def main():
                 out = compare_taxonomy(model, folder, args.results, args.detail_limit)
         elif args.command == "evidence":
             if args.evidence_command == "replay":
-                out = replay_evidence_crate(args.root, args.archive)
+                out = replay_evidence_crate(args.root, args.archive, compare_versions=args.compare_versions)
             else:
                 out = verify_evidence_crate(args.archive)
         elif args.command == "bundle":
