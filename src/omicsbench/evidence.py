@@ -6,11 +6,14 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import zipfile
 from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
 
 from . import __version__
-from .results import MANIFEST_NAME, ResultEntry, ResultManifest, result_suffix
+from .evaluate import evaluate_suite
+from .results import MANIFEST_NAME, RESULT_SUFFIXES, ResultEntry, ResultManifest, result_suffix
 from .suite import csv_report, html_report
 
 
@@ -20,6 +23,7 @@ REQUIRED = {"report.json", "report.csv", "report.html", "ro-crate-metadata.json"
 REPLAY_MANIFEST = f"inputs/{MANIFEST_NAME}"
 REPLAY_METHOD = "inputs/method.json"
 REPLAY_METADATA = {REPLAY_MANIFEST, REPLAY_METHOD}
+REPLAY_SUFFIXES = {suffix for suffixes in RESULT_SUFFIXES.values() for suffix in suffixes}
 
 
 def _sha256(data: bytes) -> str:
@@ -107,7 +111,12 @@ def _portable_report(report: dict) -> tuple[dict, dict[str, bytes]]:
 def _replay_manifest(report: dict) -> ResultManifest | None:
     results = report.get("results")
     if report["operation"] != "evaluate" or not results or any(
-        not item.get("input") or not item.get("input_sha256") or "columns" not in (item.get("input_contract") or {})
+        not isinstance(item, dict)
+        or not isinstance(item.get("input"), str)
+        or not item["input"]
+        or not item.get("input_sha256")
+        or not isinstance(item.get("input_contract"), dict)
+        or "columns" not in item["input_contract"]
         for item in results
     ):
         return None
@@ -255,63 +264,77 @@ def _read_json(archive: zipfile.ZipFile, name: str) -> dict:
     return value
 
 
-def verify_evidence_crate(path: Path) -> dict:
-    path = Path(path)
+def _verify_members(archive: zipfile.ZipFile, path: Path) -> tuple[dict, dict[str, str]]:
+    names = archive.namelist()
+    if len(names) != len(set(names)):
+        raise ValueError(f"{path}: duplicate ZIP members")
+    for info in archive.infolist():
+        _safe_name(info.filename)
+        mode = (info.external_attr >> 16) & 0o170000
+        if info.is_dir() or mode == 0o120000:
+            raise ValueError(f"{path}: directories and symbolic links are not allowed: {info.filename}")
+    missing = sorted(REQUIRED - set(names))
+    if missing:
+        raise ValueError(f"{path}: missing required evidence files: {', '.join(missing)}")
     try:
-        archive = zipfile.ZipFile(path, "r")
+        lines = archive.read("checksums.sha256").decode("utf-8").splitlines()
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{path}: checksums.sha256 is not UTF-8") from error
+    expected = {}
+    for line_number, line in enumerate(lines, start=1):
+        parts = line.split("  ", 1)
+        if len(parts) != 2 or not re.fullmatch(r"[0-9a-f]{64}", parts[0]):
+            raise ValueError(f"{path}: invalid checksum line {line_number}")
+        name = _safe_name(parts[1])
+        if name in expected:
+            raise ValueError(f"{path}: duplicate checksum entry {name}")
+        expected[name] = parts[0]
+    members = set(names) - {"checksums.sha256"}
+    if set(expected) != members:
+        raise ValueError(f"{path}: checksum inventory does not match ZIP members")
+    for name, checksum in expected.items():
+        try:
+            with archive.open(name) as entry:
+                actual = hashlib.file_digest(entry, "sha256").hexdigest()
+        except (zipfile.BadZipFile, RuntimeError) as error:
+            raise ValueError(f"{path}: unreadable member {name}: {error}") from None
+        if actual != checksum:
+            raise ValueError(f"{path}: checksum mismatch for {name}")
+    report = _read_json(archive, "report.json")
+    if report.get("operation") not in {"evaluate", "evaluate_matrix"} or not isinstance(report.get("results"), list):
+        raise ValueError(f"{path}: unsupported evaluation report")
+    if REPLAY_MANIFEST in members:
+        replay = ResultManifest.model_validate(_read_json(archive, REPLAY_MANIFEST))
+        if replay != _replay_manifest(report):
+            raise ValueError(f"{path}: replay manifest differs from the evaluation report")
+        _check_replay_hashes(report, replay, expected)
+    workspace = report.get("workspace")
+    if workspace:
+        if workspace.get("path") != "workspace.json" or "workspace.json" not in names:
+            raise ValueError(f"{path}: workspace manifest is missing")
+        if _sha256(archive.read("workspace.json")) != workspace.get("manifest_sha256"):
+            raise ValueError(f"{path}: workspace manifest hash differs from the report")
+    metadata = _read_json(archive, "ro-crate-metadata.json")
+    if metadata.get("@context") != "https://w3id.org/ro/crate/1.3/context" or not isinstance(metadata.get("@graph"), list):
+        raise ValueError(f"{path}: invalid RO-Crate 1.3 metadata")
+    identifiers = {entry.get("@id") for entry in metadata["@graph"] if isinstance(entry, dict)}
+    if not {"./", "ro-crate-metadata.json"}.issubset(identifiers):
+        raise ValueError(f"{path}: RO-Crate root entities are missing")
+    return report, expected
+
+
+def _open_archive(path: Path) -> zipfile.ZipFile:
+    try:
+        return zipfile.ZipFile(path, "r")
     except (OSError, zipfile.BadZipFile) as error:
         raise ValueError(f"{path}: invalid evidence ZIP: {error}") from None
-    with archive:
+
+
+def verify_evidence_crate(path: Path) -> dict:
+    path = Path(path)
+    with _open_archive(path) as archive:
+        report, _ = _verify_members(archive, path)
         names = archive.namelist()
-        if len(names) != len(set(names)):
-            raise ValueError(f"{path}: duplicate ZIP members")
-        for info in archive.infolist():
-            _safe_name(info.filename)
-            mode = (info.external_attr >> 16) & 0o170000
-            if info.is_dir() or mode == 0o120000:
-                raise ValueError(f"{path}: directories and symbolic links are not allowed: {info.filename}")
-        missing = sorted(REQUIRED - set(names))
-        if missing:
-            raise ValueError(f"{path}: missing required evidence files: {', '.join(missing)}")
-        try:
-            lines = archive.read("checksums.sha256").decode("utf-8").splitlines()
-        except UnicodeDecodeError as error:
-            raise ValueError(f"{path}: checksums.sha256 is not UTF-8") from error
-        expected = {}
-        for line_number, line in enumerate(lines, start=1):
-            parts = line.split("  ", 1)
-            if len(parts) != 2 or not re.fullmatch(r"[0-9a-f]{64}", parts[0]):
-                raise ValueError(f"{path}: invalid checksum line {line_number}")
-            name = _safe_name(parts[1])
-            if name in expected:
-                raise ValueError(f"{path}: duplicate checksum entry {name}")
-            expected[name] = parts[0]
-        members = set(names) - {"checksums.sha256"}
-        if set(expected) != members:
-            raise ValueError(f"{path}: checksum inventory does not match ZIP members")
-        for name, checksum in expected.items():
-            if _sha256(archive.read(name)) != checksum:
-                raise ValueError(f"{path}: checksum mismatch for {name}")
-        report = _read_json(archive, "report.json")
-        if report.get("operation") not in {"evaluate", "evaluate_matrix"} or not isinstance(report.get("results"), list):
-            raise ValueError(f"{path}: unsupported evaluation report")
-        if REPLAY_MANIFEST in members:
-            replay = ResultManifest.model_validate(_read_json(archive, REPLAY_MANIFEST))
-            if replay != _replay_manifest(report):
-                raise ValueError(f"{path}: replay manifest differs from the evaluation report")
-            _check_replay_hashes(report, replay, expected)
-        workspace = report.get("workspace")
-        if workspace:
-            if workspace.get("path") != "workspace.json" or "workspace.json" not in names:
-                raise ValueError(f"{path}: workspace manifest is missing")
-            if _sha256(archive.read("workspace.json")) != workspace.get("manifest_sha256"):
-                raise ValueError(f"{path}: workspace manifest hash differs from the report")
-        metadata = _read_json(archive, "ro-crate-metadata.json")
-        if metadata.get("@context") != "https://w3id.org/ro/crate/1.3/context" or not isinstance(metadata.get("@graph"), list):
-            raise ValueError(f"{path}: invalid RO-Crate 1.3 metadata")
-        identifiers = {entry.get("@id") for entry in metadata["@graph"] if isinstance(entry, dict)}
-        if not {"./", "ro-crate-metadata.json"}.issubset(identifiers):
-            raise ValueError(f"{path}: RO-Crate root entities are missing")
     data = path.read_bytes()
     return {
         "status": "pass",
@@ -322,4 +345,75 @@ def verify_evidence_crate(path: Path) -> dict:
         "bytes": len(data),
         "sha256": _sha256(data),
         "ro_crate": "1.3",
+    }
+
+
+def _evaluated_metrics(report: dict) -> list[tuple]:
+    outcome = []
+    for item in report["results"]:
+        details = item.get("details", {})
+        if not isinstance(details, dict):
+            raise ValueError("evaluation result details must be a JSON object")
+        outcome.append((item["id"], item["status"], details.get("metrics")))
+    return outcome
+
+
+def replay_evidence_crate(root: Path, path: Path) -> dict:
+    """Re-evaluate a complete single-method crate from its verified result bytes."""
+    path = Path(path)
+    with _open_archive(path) as archive, TemporaryDirectory(prefix="omicsbench-replay-") as temporary:
+        saved, checksums = _verify_members(archive, path)
+        manifest = _replay_manifest(saved)
+        if manifest is None:
+            raise ValueError(f"{path}: replay requires a complete single-method evaluation")
+        if saved.get("package_version") != __version__:
+            version = saved.get("package_version", "unknown")
+            raise ValueError(f"{path}: replay requires OpenOmicsBench {version}, but this version is {__version__}")
+        if saved.get("fingerprint_contract") != "openomicsbench-evaluation-v2":
+            raise ValueError(f"{path}: unrecognized evaluation fingerprint contract")
+        fingerprint = saved.get("run_fingerprint")
+        if not isinstance(fingerprint, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", fingerprint):
+            raise ValueError(f"{path}: missing or invalid evaluation fingerprint")
+        selection = saved.get("selection")
+        ids = selection.get("ids") if isinstance(selection, dict) else None
+        if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):
+            raise ValueError(f"{path}: missing or invalid benchmark selection")
+
+        directory = Path(temporary)
+        staged = []
+        for index, entry in enumerate(manifest.results):
+            name = f"inputs/{entry.path}"
+            if checksums.get(name) != entry.sha256:
+                raise ValueError(f"{name}: SHA-256 differs from the evaluated result")
+            suffix = result_suffix(entry.path)
+            if suffix not in REPLAY_SUFFIXES:
+                raise ValueError(f"{name}: unsupported result extension for replay")
+            filename = f"benchmark-{index}{suffix}"
+            with archive.open(name) as source, (directory / filename).open("wb") as target:
+                shutil.copyfileobj(source, target)
+            staged.append(entry.model_copy(update={"path": filename}))
+        method = saved.get("method")
+        if method is not None or "method.json" in checksums:
+            method_hash = method.get("sha256") if isinstance(method, dict) else None
+            if not method_hash or checksums.get("method.json") != method_hash:
+                raise ValueError(f"{path}: saved method receipt SHA-256 differs from the evaluation")
+            (directory / "method.json").write_bytes(archive.read("method.json"))
+        index = ResultManifest(schema_version="1.0", results=staged)
+        (directory / MANIFEST_NAME).write_text(index.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        replayed = evaluate_suite(root, directory, ids, detail_limit=0)
+
+    matched = {
+        "run_fingerprint": replayed["run_fingerprint"] == fingerprint,
+        "summary": replayed["summary"] == saved.get("summary"),
+        "benchmark_metrics": _evaluated_metrics(replayed) == _evaluated_metrics(saved),
+    }
+    return {
+        "status": "pass" if all(matched.values()) else "mismatch",
+        "operation": "replay_evidence",
+        "path": str(path),
+        "package_version": __version__,
+        "recorded_run_fingerprint": fingerprint,
+        "replayed_run_fingerprint": replayed["run_fingerprint"],
+        "matches": matched,
+        "evaluation": replayed["summary"],
     }
