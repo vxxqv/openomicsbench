@@ -8,7 +8,7 @@
 [![Bioconda license](https://anaconda.org/bioconda/openomicsbench/badges/license.svg)](https://anaconda.org/bioconda/openomicsbench)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/openomicsbench.svg?label=downloads&color=brightgreen)](https://anaconda.org/bioconda/openomicsbench)
 
-Use [OpenOmicsBench 15.0.0 on PyPI](https://pypi.org/project/openomicsbench/15.0.0/) for the collection and examples on this page. [Bioconda](https://anaconda.org/bioconda/openomicsbench) currently publishes 13.0.1 while the [15.0.0 recipe update](https://github.com/bioconda/bioconda-recipes/pull/72377) awaits review. The Bioconda package has reached about 1.7k downloads across its releases.
+OpenOmicsBench 15.0.0 includes the collection and examples on this page. It is available from [PyPI](https://pypi.org/project/openomicsbench/15.0.0/) and [Bioconda](https://anaconda.org/bioconda/openomicsbench/files?version=15.0.0).
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
@@ -52,7 +52,15 @@ omicsbench demo my-first-run
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
-To install the earlier release from Bioconda, run `conda install bioconda::openomicsbench=13.0.1`.
+To install the same release from Bioconda in a fresh environment:
+
+```sh
+conda create -n openomicsbench --override-channels --strict-channel-priority -c conda-forge -c bioconda python=3.12 openomicsbench=15.0.0
+conda activate openomicsbench
+python -m omicsbench --version
+```
+
+In the Conda environment, use `python -m omicsbench` in place of `omicsbench` in the examples below.
 
 List and validate the bundled benchmarks:
 
