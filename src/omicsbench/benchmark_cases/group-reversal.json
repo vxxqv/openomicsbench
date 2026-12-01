@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "id": "group-reversal",
+  "title": "Pooled tie, opposite group winners",
+  "description": "Both methods assign the same set of scores to each label when groups are pooled. Each ranks better in a different group.",
+  "challenge": "Can you choose the better method for each group using only the pooled ranking metrics?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Two groups share a fixed label vector. The methods swap a strong ranking and an overlapping ranking across the groups.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 0,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 1,
+      "group": "group-a"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-25",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-26",
+      "is_signal": 1,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-27",
+      "is_signal": 0,
+      "group": "group-b"
+    },
+    {
+      "feature_id": "feature-28",
+      "is_signal": 1,
+      "group": "group-b"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Scorer A",
+      "scores": {
+        "feature-01": 0.9,
+        "feature-02": 0.21,
+        "feature-03": 0.34,
+        "feature-04": 0.85,
+        "feature-05": 0.32,
+        "feature-06": 0.62,
+        "feature-07": 0.71,
+        "feature-08": 0.48,
+        "feature-09": 0.82,
+        "feature-10": 0.29,
+        "feature-11": 0.57,
+        "feature-12": 0.76,
+        "feature-13": 0.44,
+        "feature-14": 0.66,
+        "feature-15": 0.59,
+        "feature-16": 0.76,
+        "feature-17": 0.43,
+        "feature-18": 0.32,
+        "feature-19": 0.61,
+        "feature-20": 0.56,
+        "feature-21": 0.81,
+        "feature-22": 0.42,
+        "feature-23": 0.45,
+        "feature-24": 0.71,
+        "feature-25": 0.52,
+        "feature-26": 0.62,
+        "feature-27": 0.35,
+        "feature-28": 0.48
+      }
+    },
+    {
+      "name": "Scorer B",
+      "scores": {
+        "feature-01": 0.59,
+        "feature-02": 0.76,
+        "feature-03": 0.43,
+        "feature-04": 0.32,
+        "feature-05": 0.61,
+        "feature-06": 0.56,
+        "feature-07": 0.81,
+        "feature-08": 0.42,
+        "feature-09": 0.45,
+        "feature-10": 0.71,
+        "feature-11": 0.52,
+        "feature-12": 0.62,
+        "feature-13": 0.35,
+        "feature-14": 0.48,
+        "feature-15": 0.9,
+        "feature-16": 0.21,
+        "feature-17": 0.34,
+        "feature-18": 0.85,
+        "feature-19": 0.32,
+        "feature-20": 0.62,
+        "feature-21": 0.71,
+        "feature-22": 0.48,
+        "feature-23": 0.82,
+        "feature-24": 0.29,
+        "feature-25": 0.57,
+        "feature-26": 0.76,
+        "feature-27": 0.44,
+        "feature-28": 0.66
+      }
+    }
+  ]
+}

@@ -77,6 +77,14 @@ try {
   })));
   if (records.length === 0) throw new Error("Empty catalog");
   document.querySelector("#benchmark-count").textContent = String(records.length);
+  for (const [name, items] of groups) {
+    const row = document.querySelector(`[data-catalog-group="${name}"]`);
+    const meter = row.querySelector("meter");
+    meter.max = records.length;
+    meter.value = items.length;
+    meter.setAttribute("aria-valuetext", `${items.length} of ${records.length} benchmarks`);
+    row.querySelector("strong").textContent = String(items.length);
+  }
   showRecords();
 } catch {
   status.textContent = "The catalog is unavailable right now. Browse all datasets on GitHub.";

@@ -1,6 +1,6 @@
 {
-  "software_version": "15.0.0",
-  "candidate_date": "2026-11-27",
+  "software_version": "16.0.0",
+  "candidate_date": "2026-12-01",
   "authors": [
     {
       "name": "Vivaan Patni",
@@ -12,82 +12,43 @@
   "repository_url": "https://github.com/vxxqv/openomicsbench",
   "concept_doi": "10.5281/zenodo.22551734",
   "previous_release": {
-    "version": "14.0.0",
-    "git_tag": "v14.0.0",
-    "record_doi": "10.5281/zenodo.24597524",
-    "record_url": "https://zenodo.org/records/24597524"
+    "version": "15.0.0",
+    "git_tag": "v15.0.0",
+    "record_doi": "10.5281/zenodo.24600352",
+    "record_url": "https://zenodo.org/records/24600352"
   },
   "code_license": "Apache-2.0",
   "metadata_license": "CC-BY-4.0",
   "scientific_environment_lock": "runtime/environment-lock.json",
   "container_digest": null,
   "external_user_trial": {
-    "status": "owner-authorized clean-room substitute",
-    "date": "2026-11-27",
     "operating_system": "Windows-11-10.0.26300-SP0",
     "python": "3.14.0",
-    "commit": "faf45840a9ec045c34f46c9618c9b7bd7a7fa348",
     "commands": [
-      "python -m venv TEMP/openomicsbench-v15-trial",
-      "TRIAL/python -m pip install -r requirements-tested.txt",
-      "TRIAL/python -m pip install --no-deps dist/openomicsbench-15.0.0-py3-none-any.whl",
-      "TRIAL/python -m omicsbench --version",
-      "TRIAL/python -m omicsbench list --assay single_cell_rna_seq",
-      "TRIAL/python -m omicsbench info singlecell-002",
-      "TRIAL/python -m omicsbench provenance singlecell-002",
-      "TRIAL/python -m omicsbench validate singlecell-002",
-      "TRIAL/python -m omicsbench cell assess singlecell-002 INSTALLED_COLLECTION/datasets/singlecell/singlecell-002/expected/cell-labels.tsv",
-      "TRIAL/python -m omicsbench demo TEMP/openomicsbench-v15-trial-output/demo",
-      "TRIAL/python -m omicsbench evidence verify TEMP/openomicsbench-v15-trial-output/demo/evidence.zip"
+      "python -m venv TRIAL/env",
+      "TRIAL/env/python -m pip --isolated install -r SOURCE/requirements-tested.txt",
+      "TRIAL/env/python -m pip --isolated install --no-index --no-deps DIST/openomicsbench-16.0.0-py3-none-any.whl",
+      "python -m omicsbench --version",
+      "python -m omicsbench lab list",
+      "python -m omicsbench lab run group-reversal --top-k 5",
+      "python -m omicsbench lab holdout group-reversal --test-fraction 0.3 --seed 11 --min-precision 0.65 --min-recall 0.25",
+      "python -m omicsbench lab guard candidate-report.json candidate-report.json --max-drop average_precision=0",
+      "python -m omicsbench lab audit score-ties",
+      "python -m omicsbench lab calibrate score-ties --bins 5",
+      "python -m omicsbench lab export score-ties --tables score-ties.zip",
+      "python -m omicsbench lab choose score-ties"
     ],
     "outcome": "pass",
-    "wheel_bytes": 46753185,
+    "status": "owner-authorized clean-room substitute",
+    "date": "2026-12-01",
+    "commit": "8e1a410464e9da493f8f7b5f988a962656ce4add",
+    "wheel_bytes": 46798479,
     "packaged_collection": true,
-    "limitation": "The release preparer ran this fresh-environment trial from the candidate wheel; no independent tester is claimed. The candidate commit identifies the reviewed source and data before this trial record was added."
+    "limitation": "The owner approved using the release preparer's fresh-environment trial. No independent tester is claimed. The recorded commit contains the tested package source before this release evidence and the inventory were added."
   },
-  "release_commit": "e3cbdddbc6b6b3c0c2e87aa921abd588e318b0e8",
-  "version_doi": "10.5281/zenodo.24600352",
-  "post_upload_verification": {
-    "status": "pass",
-    "version_doi": "10.5281/zenodo.24600352",
-    "record_url": "https://zenodo.org/records/24600352",
-    "verified_at": "2026-11-27T18:36:59Z",
-    "git_commit": "e3cbdddbc6b6b3c0c2e87aa921abd588e318b0e8",
-    "git_tag": "v15.0.0",
-    "archive_content_match": true,
-    "comparison_scope": "All 561 extracted paths match byte-for-byte after removing each ZIP archive's top-level directory; ZIP container bytes differ.",
-    "archived_files": 561,
-    "inventory_files_verified": 560,
-    "missing_files": [],
-    "extra_files": [],
-    "changed_files": [],
-    "zenodo_sha256": "9493fff015a46a2ad4651726852bf043170ef3a8abfd576de167f073de58d43d",
-    "github_sha256": "1f11da651149bb49daae739f308b23634901b8dfede5417bf76ed96060407fb6",
-    "zenodo_md5": "01e1b54fdeda315fc86effc7e9cc6ed7",
-    "github_md5": "056c66eb973006396435ddfe19740e84"
-  },
+  "release_commit": null,
+  "version_doi": null,
+  "post_upload_verification": null,
   "build_reproducibility": null,
-  "pypi_verification": {
-    "status": "pass",
-    "version": "15.0.0",
-    "url": "https://pypi.org/project/openomicsbench/15.0.0/",
-    "files": [
-      {
-        "filename": "openomicsbench-15.0.0-py3-none-any.whl",
-        "bytes": 46595990,
-        "sha256": "54d3c341858d83e5883af169d9a1ce59e7b00152b1db9e422e4f7b33458d8d70",
-        "file_set_match": true,
-        "normalized_content_match": true,
-        "comparison_scope": "All 343 package payload members match the clean-room tested wheel; generated dist-info metadata is excluded."
-      },
-      {
-        "filename": "openomicsbench-15.0.0.tar.gz",
-        "bytes": 46418044,
-        "sha256": "2cbe5e22425bbeaea4ae04f53f31a254594a25d7233d215dbf72e9cf184bdf10",
-        "file_set_match": true,
-        "normalized_content_match": true,
-        "comparison_scope": "All 380 source payload members match the tagged source; eight generated package-metadata members are excluded."
-      }
-    ]
-  }
+  "pypi_verification": null
 }

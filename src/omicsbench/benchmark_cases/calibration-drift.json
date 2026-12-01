@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "id": "calibration-drift",
+  "title": "Same ranking, shifted scores",
+  "description": "Both batches have identical labels and within-batch ranks. One method adds 0.22 to every score in the shifted batch.",
+  "challenge": "Which measures stay fixed within the shifted batch, and which change at a score threshold of 0.50?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "A fixed label and score vector is repeated across two batches. The shifted method increases only the second batch's scores.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 1,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 1,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 1,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 1,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 1,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "reference"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 1,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 1,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 1,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 1,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 1,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 0,
+      "group": "shifted"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "shifted"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Stable scores",
+      "scores": {
+        "feature-01": 0.12,
+        "feature-02": 0.62,
+        "feature-03": 0.25,
+        "feature-04": 0.7,
+        "feature-05": 0.58,
+        "feature-06": 0.44,
+        "feature-07": 0.17,
+        "feature-08": 0.48,
+        "feature-09": 0.34,
+        "feature-10": 0.73,
+        "feature-11": 0.27,
+        "feature-12": 0.15,
+        "feature-13": 0.12,
+        "feature-14": 0.62,
+        "feature-15": 0.25,
+        "feature-16": 0.7,
+        "feature-17": 0.58,
+        "feature-18": 0.44,
+        "feature-19": 0.17,
+        "feature-20": 0.48,
+        "feature-21": 0.34,
+        "feature-22": 0.73,
+        "feature-23": 0.27,
+        "feature-24": 0.15
+      }
+    },
+    {
+      "name": "Shift-sensitive scores",
+      "scores": {
+        "feature-01": 0.12,
+        "feature-02": 0.62,
+        "feature-03": 0.25,
+        "feature-04": 0.7,
+        "feature-05": 0.58,
+        "feature-06": 0.44,
+        "feature-07": 0.17,
+        "feature-08": 0.48,
+        "feature-09": 0.34,
+        "feature-10": 0.73,
+        "feature-11": 0.27,
+        "feature-12": 0.15,
+        "feature-13": 0.34,
+        "feature-14": 0.84,
+        "feature-15": 0.47,
+        "feature-16": 0.92,
+        "feature-17": 0.8,
+        "feature-18": 0.66,
+        "feature-19": 0.39,
+        "feature-20": 0.7,
+        "feature-21": 0.56,
+        "feature-22": 0.95,
+        "feature-23": 0.49,
+        "feature-24": 0.37
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare ranking methods across 15 synthetic benchmarks, inspect threshold and shortlist trade-offs, and download the results.">
+  <title>Benchmark lab · OpenOmicsBench</title>
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#cases">Skip to benchmark cases</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>OpenOmicsBench</a>
+      <nav aria-label="Main">
+        <a href="./#collection">Dataset library</a>
+        <a href="lab.html" aria-current="page">Benchmark lab</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="https://github.com/vxxqv/openomicsbench">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="shell intro">
+      <div>
+        <p class="eyebrow">Interactive benchmarks</p>
+        <h1>See where a ranking holds up.</h1>
+        <p>Compare scoring methods on simulated datasets with known labels. Adjust the call threshold to see what changes overall and within each group.</p>
+      </div>
+      <aside aria-label="How to use this lab">
+        <strong>Start with a case</strong>
+        <p>Each case isolates one problem, from class imbalance to misleading pooled results. Your analysis runs in this browser.</p>
+      </aside>
+    </div>
+
+    <section class="shell" id="cases" aria-labelledby="cases-heading">
+      <div class="section-heading">
+        <h2 id="cases-heading">Benchmark cases</h2>
+        <p id="lab-status" role="status">Loading datasets…</p>
+      </div>
+      <div class="lab-grid">
+        <div class="case-directory">
+          <label for="case-search">Search cases</label>
+          <input id="case-search" type="search" placeholder="Try imbalance or ties" disabled>
+          <p id="search-status" class="sr-only" role="status"></p>
+          <div class="case-list" id="case-list" aria-label="Choose a benchmark case"></div>
+        </div>
+        <article class="case-panel" id="case-panel" aria-labelledby="case-title" hidden>
+          <div class="case-heading">
+            <div>
+              <p class="eyebrow" id="case-id"></p>
+              <h2 id="case-title"></h2>
+              <p id="case-description"></p>
+            </div>
+            <div class="case-facts" id="case-facts"></div>
+          </div>
+          <p class="question" id="case-challenge"></p>
+          <div class="controls">
+            <label>Method A<select id="method-a"></select></label>
+            <label>Method B<select id="method-b"></select></label>
+            <div class="threshold-controls">
+              <label for="threshold-range">Call threshold</label>
+              <div>
+                <input id="threshold-range" type="range" min="0" max="1" step="0.001" value="0.5">
+                <input aria-label="Exact call threshold" id="threshold-number" type="number" min="0" max="1" step="0.001" value="0.5">
+              </div>
+            </div>
+          </div>
+
+          <div id="method-summary" class="method-summary" aria-label="Methods at the selected threshold"></div>
+          <div class="chart">
+            <div class="chart-head">
+              <div>
+                <h3>Precision and recall</h3>
+                <p>Markers show the selected threshold. The dotted line is the overall signal rate.</p>
+              </div>
+              <p id="chart-legend" class="legend"></p>
+            </div>
+            <canvas id="precision-recall" role="img" aria-label="Precision and recall curves for the two selected methods"></canvas>
+          </div>
+          <div class="section-heading group-heading">
+            <div>
+              <h3>Results by group</h3>
+              <p>Use the same cutoff to compare how each method behaves across groups.</p>
+            </div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Results by group, horizontally scrollable when needed">
+            <table>
+              <caption class="sr-only">Group confusion counts and accuracy at the current threshold</caption>
+              <thead><tr><th scope="col">Group</th><th scope="col">Signals / total</th><th scope="col">Method</th><th scope="col"><abbr title="True positives">TP</abbr></th><th scope="col"><abbr title="False positives">FP</abbr></th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Average precision</th></tr></thead>
+              <tbody id="group-results"></tbody>
+            </table>
+          </div>
+          <section class="shortlist" aria-labelledby="shortlist-title">
+            <div class="section-heading">
+              <div>
+                <h3 id="shortlist-title">Top-k shortlist</h3>
+                <p>The precision range accounts for every possible way to break a tie at the last slot.</p>
+              </div>
+              <label>Shortlist size <input id="shortlist-size" type="number" min="1" step="1" value="5"></label>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Shortlist results, horizontally scrollable when needed">
+              <table>
+                <caption class="sr-only">Precision for the two methods at the chosen shortlist size</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">Cutoff score</th><th scope="col">Tied at cutoff</th><th scope="col">Expected precision</th><th scope="col">Precision range</th></tr></thead>
+                <tbody id="shortlist-results"></tbody>
+              </table>
+            </div>
+          </section>
+          <details class="lab-tools">
+            <summary>Advanced analysis tools</summary>
+            <section class="analysis-tool" aria-labelledby="planner-title">
+              <h3 id="planner-title">Find a cutoff under constraints</h3>
+              <p>Among the feasible cutoffs, this tool selects the best F1 for each method. Check the chosen cutoff on held-out data before using it.</p>
+              <div class="planner-controls">
+                <label>Minimum recall <input id="planner-recall" type="number" min="0" max="1" step="0.01"></label>
+                <label>Maximum false positives <input id="planner-fp" type="number" min="0" step="1"></label>
+              </div>
+              <ul id="planner-results" class="planner-results"></ul>
+            </section>
+            <section class="analysis-tool" aria-labelledby="calibration-title">
+              <h3 id="calibration-title">Probability calibration</h3>
+              <p>Read the synthetic scores as probabilities for this exercise. Brier score measures squared probability error. The calibration error uses five equal-width bins.</p>
+              <div id="calibration-results" class="method-summary"></div>
+              <button class="button" id="download-calibration" type="button">Download reliability bins</button>
+            </section>
+            <section class="analysis-tool" aria-labelledby="audit-title">
+              <h3 id="audit-title">Dataset and score audit</h3>
+              <p id="audit-summary"></p>
+              <ul id="audit-flags"></ul>
+              <button class="button" id="download-audit" type="button">Download input audit</button>
+            </section>
+            <section class="analysis-tool" aria-labelledby="holdout-title">
+              <h3 id="holdout-title">Test a locked cutoff on held-out rows</h3>
+              <p id="holdout-summary"></p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Holdout results, horizontally scrollable when needed">
+                <table>
+                  <caption class="sr-only">The cutoff comes from tuning rows and is tested on separate rows.</caption>
+                  <thead><tr><th scope="col">Method</th><th scope="col">Locked cutoff</th><th scope="col">Tuning F1</th><th scope="col">Test F1</th><th scope="col">Test meets targets</th></tr></thead>
+                  <tbody id="holdout-results"></tbody>
+                </table>
+              </div>
+              <button class="button" id="download-holdout" type="button">Download split and test report</button>
+            </section>
+          </details>
+          <details class="case-source">
+            <summary>Dataset provenance and scope</summary>
+            <p id="case-design"></p>
+            <p id="case-scope"></p>
+            <p>Precision is undefined when a method makes zero calls. Recall is undefined in a group with no signal. Undefined values appear as “—”.</p>
+          </details>
+          <div class="downloads">
+            <a class="button" id="open-workbench" href="workbench.html">Open in Workbench</a>
+            <button class="button primary" id="download-report" type="button">Download comparison</button>
+            <button class="button" id="download-case" type="button">Download dataset</button>
+            <button class="button" id="copy-link" type="button">Copy case link</button>
+          </div>
+          <label id="share-fallback" hidden>Copy this case link<input type="url" readonly></label>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </article>
+      </div>
+      <noscript><p>Enable JavaScript to explore the lab, or use the offline commands below.</p></noscript>
+    </section>
+
+    <section class="shell offline" aria-labelledby="offline-title">
+      <div>
+        <h2 id="offline-title">Run the same cases offline</h2>
+        <p>Use the offline scoring, cutoff planning, calibration and data audit tools on your own tables.</p>
+        <p>For a browser workflow, <a href="workbench.html">open the Workbench</a> with local CSVs.</p>
+        <a href="https://github.com/vxxqv/openomicsbench/blob/main/docs/benchmark-lab.md">Read the command guide ↗</a>
+      </div>
+      <pre><code>omicsbench lab list
+omicsbench lab run group-reversal --threshold 0.65 --top-k 5</code></pre>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="./">OpenOmicsBench</a>
+    <a href="https://github.com/vxxqv/openomicsbench/issues">Report a problem ↗</a>
+  </footer>
+</body>
+</html>

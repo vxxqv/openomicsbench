@@ -39,6 +39,7 @@ from .discovery import discover_workspace_results
 from .client import Collection
 from .rnaseq_pack import normalize_effects
 from .rnaseq_de import assess_de
+from .lab_cli import add_lab_parser, run_lab_command
 
 ASSAYS = ["bulk_rna_seq", "single_cell_rna_seq", "chromatin_accessibility", "sequence_dna", "sequence_rna", "sequence_protein", "short_read_dna", "whole_genome_dna_seq", "shotgun_metagenomics"]
 
@@ -67,6 +68,7 @@ def main():
             command.add_argument("results",type=Path,help="CSV or TSV file with gene_id and log2_fold_change columns.")
             command.add_argument("--detail-limit",type=int,default=20,help="Maximum missing and unexpected gene examples to return.")
     add_sequence_parser(sub)
+    add_lab_parser(sub)
     rnaseq = sub.add_parser("rnaseq", help="Export and check biological bulk RNA-seq counts and sample metadata.")
     rnaseq_sub = rnaseq.add_subparsers(dest="rnaseq_command", required=True)
     rnaseq_export = rnaseq_sub.add_parser("export", help="Write counts.tsv, samples.tsv and export.json to a new directory.")
@@ -327,6 +329,8 @@ def main():
                 out = benchmark.verify_rnaseq_export(args.directory)
         elif args.command == "seq":
             out = run_sequence_command(args)
+        elif args.command == "lab":
+            out = run_lab_command(args)
         elif args.command == "variant":
             if args.variant_command == "benchmark":
                 out = benchmark_variants(args.truth, args.calls, args.regions,
@@ -452,6 +456,8 @@ def main():
                 out = validate(model,folder)
         print(json.dumps(out,indent=2,allow_nan=False))
         if args.command == "evidence" and out["status"] == "mismatch":
+            sys.exit(2)
+        if args.command == "lab" and args.lab_command == "guard" and out["status"] == "fail":
             sys.exit(2)
         if args.command == "compare" and out["status"] == "fail":
             sys.exit(2)

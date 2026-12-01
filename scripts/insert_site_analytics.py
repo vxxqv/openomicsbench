@@ -21,13 +21,14 @@ def insert(directory: Path, token: str) -> int:
         '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
         f'data-cf-beacon=\'{{"token":"{token}"}}\'></script>'
     )
-    for page in pages:
+    tracked = [page for page in pages if page.name != "workbench.html"]
+    for page in tracked:
         html = page.read_text(encoding="utf-8")
         if html.count("</body>") != 1 or "static.cloudflareinsights.com/beacon.min.js" in html:
             raise ValueError(f"{page}: missing body close or analytics beacon already present")
         page.write_text(html.replace("</body>", f"  {snippet}\n</body>"), encoding="utf-8", newline="\n")
-    print(f"Added Web Analytics to {len(pages)} HTML pages.")
-    return len(pages)
+    print(f"Added Web Analytics to {len(tracked)} HTML pages.")
+    return len(tracked)
 
 
 if __name__ == "__main__":

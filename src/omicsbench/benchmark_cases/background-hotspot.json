@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "id": "background-hotspot",
+  "title": "False positives concentrate in an edge group",
+  "description": "Only six of 46 background features belong to the edge group. The hotspot scorer produces four of its five false positives there at 0.50.",
+  "challenge": "How different are pooled specificity and edge-group specificity, and does the adjusted scorer give up any recall at 0.50?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "A small mixed group concentrates false positives while both methods keep all positive features above 0.50.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-25",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-26",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-27",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-28",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-29",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-30",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-31",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-32",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-33",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-34",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-35",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-36",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-37",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-38",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-39",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-40",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-41",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-42",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-43",
+      "is_signal": 1,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-44",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-45",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-46",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-47",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-48",
+      "is_signal": 0,
+      "group": "common-group"
+    },
+    {
+      "feature_id": "feature-49",
+      "is_signal": 1,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-50",
+      "is_signal": 0,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-51",
+      "is_signal": 0,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-52",
+      "is_signal": 0,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-53",
+      "is_signal": 1,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-54",
+      "is_signal": 0,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-55",
+      "is_signal": 0,
+      "group": "edge-group"
+    },
+    {
+      "feature_id": "feature-56",
+      "is_signal": 0,
+      "group": "edge-group"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Hotspot scorer",
+      "scores": {
+        "feature-01": 0.76,
+        "feature-02": 0.19,
+        "feature-03": 0.26,
+        "feature-04": 0.33,
+        "feature-05": 0.15,
+        "feature-06": 0.54,
+        "feature-07": 0.82,
+        "feature-08": 0.36,
+        "feature-09": 0.18,
+        "feature-10": 0.25,
+        "feature-11": 0.32,
+        "feature-12": 0.14,
+        "feature-13": 0.79,
+        "feature-14": 0.28,
+        "feature-15": 0.35,
+        "feature-16": 0.17,
+        "feature-17": 0.24,
+        "feature-18": 0.31,
+        "feature-19": 0.76,
+        "feature-20": 0.2,
+        "feature-21": 0.27,
+        "feature-22": 0.34,
+        "feature-23": 0.16,
+        "feature-24": 0.23,
+        "feature-25": 0.82,
+        "feature-26": 0.12,
+        "feature-27": 0.19,
+        "feature-28": 0.26,
+        "feature-29": 0.33,
+        "feature-30": 0.15,
+        "feature-31": 0.79,
+        "feature-32": 0.29,
+        "feature-33": 0.36,
+        "feature-34": 0.18,
+        "feature-35": 0.25,
+        "feature-36": 0.32,
+        "feature-37": 0.76,
+        "feature-38": 0.21,
+        "feature-39": 0.28,
+        "feature-40": 0.35,
+        "feature-41": 0.17,
+        "feature-42": 0.24,
+        "feature-43": 0.82,
+        "feature-44": 0.13,
+        "feature-45": 0.2,
+        "feature-46": 0.27,
+        "feature-47": 0.34,
+        "feature-48": 0.16,
+        "feature-49": 0.8,
+        "feature-50": 0.81,
+        "feature-51": 0.72,
+        "feature-52": 0.66,
+        "feature-53": 0.74,
+        "feature-54": 0.59,
+        "feature-55": 0.35,
+        "feature-56": 0.29
+      }
+    },
+    {
+      "name": "Adjusted scorer",
+      "scores": {
+        "feature-01": 0.76,
+        "feature-02": 0.19,
+        "feature-03": 0.26,
+        "feature-04": 0.33,
+        "feature-05": 0.15,
+        "feature-06": 0.53,
+        "feature-07": 0.82,
+        "feature-08": 0.36,
+        "feature-09": 0.18,
+        "feature-10": 0.25,
+        "feature-11": 0.32,
+        "feature-12": 0.55,
+        "feature-13": 0.79,
+        "feature-14": 0.28,
+        "feature-15": 0.35,
+        "feature-16": 0.17,
+        "feature-17": 0.24,
+        "feature-18": 0.31,
+        "feature-19": 0.76,
+        "feature-20": 0.2,
+        "feature-21": 0.27,
+        "feature-22": 0.34,
+        "feature-23": 0.16,
+        "feature-24": 0.23,
+        "feature-25": 0.82,
+        "feature-26": 0.12,
+        "feature-27": 0.19,
+        "feature-28": 0.26,
+        "feature-29": 0.33,
+        "feature-30": 0.15,
+        "feature-31": 0.79,
+        "feature-32": 0.29,
+        "feature-33": 0.36,
+        "feature-34": 0.18,
+        "feature-35": 0.25,
+        "feature-36": 0.32,
+        "feature-37": 0.76,
+        "feature-38": 0.21,
+        "feature-39": 0.28,
+        "feature-40": 0.35,
+        "feature-41": 0.17,
+        "feature-42": 0.24,
+        "feature-43": 0.82,
+        "feature-44": 0.13,
+        "feature-45": 0.2,
+        "feature-46": 0.27,
+        "feature-47": 0.34,
+        "feature-48": 0.16,
+        "feature-49": 0.76,
+        "feature-50": 0.57,
+        "feature-51": 0.45,
+        "feature-52": 0.36,
+        "feature-53": 0.71,
+        "feature-54": 0.4,
+        "feature-55": 0.32,
+        "feature-56": 0.23
+      }
+    }
+  ]
+}

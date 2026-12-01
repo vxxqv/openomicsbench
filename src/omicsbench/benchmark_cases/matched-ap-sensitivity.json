@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "matched-ap-sensitivity",
+  "title": "Equal average precision, different sensitivity",
+  "description": "The two tie-free rankings have exactly the same average precision. At 0.50 each produces one false positive.",
+  "challenge": "With equal average precision and the same false-positive count, do the methods also recover the same number of signals?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Two explicit sets of five positive ranks have equal average precision and different recall at a matched false-positive budget.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 0,
+      "group": "all"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Four-signal cutoff",
+      "scores": {
+        "feature-01": 0.91,
+        "feature-02": 0.96,
+        "feature-03": 0.48,
+        "feature-04": 0.46,
+        "feature-05": 0.86,
+        "feature-06": 0.44,
+        "feature-07": 0.42,
+        "feature-08": 0.4,
+        "feature-09": 0.81,
+        "feature-10": 0.38,
+        "feature-11": 0.36,
+        "feature-12": 0.34,
+        "feature-13": 0.76,
+        "feature-14": 0.32,
+        "feature-15": 0.3,
+        "feature-16": 0.28,
+        "feature-17": 0.2,
+        "feature-18": 0.26,
+        "feature-19": 0.24,
+        "feature-20": 0.22
+      }
+    },
+    {
+      "name": "Two-signal cutoff",
+      "scores": {
+        "feature-01": 0.96,
+        "feature-02": 0.86,
+        "feature-03": 0.48,
+        "feature-04": 0.46,
+        "feature-05": 0.91,
+        "feature-06": 0.44,
+        "feature-07": 0.42,
+        "feature-08": 0.4,
+        "feature-09": 0.36,
+        "feature-10": 0.38,
+        "feature-11": 0.34,
+        "feature-12": 0.3,
+        "feature-13": 0.32,
+        "feature-14": 0.28,
+        "feature-15": 0.24,
+        "feature-16": 0.22,
+        "feature-17": 0.26,
+        "feature-18": 0.2,
+        "feature-19": 0.18,
+        "feature-20": 0.16
+      }
+    }
+  ]
+}
