@@ -46,9 +46,49 @@
     "packaged_collection": true,
     "limitation": "The owner approved using the release preparer's fresh-environment trial. No independent tester is claimed. The recorded commit contains the tested package source before this release evidence and the inventory were added."
   },
-  "release_commit": null,
-  "version_doi": null,
-  "post_upload_verification": null,
+  "release_commit": "0219a6029ce03478e527e6b4cada11273319f689",
+  "version_doi": "10.5281/zenodo.24728977",
+  "post_upload_verification": {
+    "status": "pass",
+    "version_doi": "10.5281/zenodo.24728977",
+    "record_url": "https://zenodo.org/records/24728977",
+    "verified_at": "2026-12-01T19:40:21Z",
+    "git_commit": "0219a6029ce03478e527e6b4cada11273319f689",
+    "git_tag": "v16.0.0",
+    "comparison_scope": "Compared all extracted paths and SHA-256 hashes after stripping each ZIP's top-level directory, and verified the complete self-excluding source inventory.",
+    "missing_files": [],
+    "extra_files": [],
+    "changed_files": [],
+    "archive_content_match": true,
+    "archived_files": 639,
+    "inventory_files_verified": 638,
+    "zenodo_sha256": "e073a17675c83718ee13d3319df70bc3fae7923206840ddc84c85fd0622d7316",
+    "github_sha256": "affc053ac830ff5d2256e60f62df08b8731c8b99d8cd512964f4bb339496d757",
+    "zenodo_md5": "048df4e7ce879ad9169fbc845e3549b3",
+    "github_md5": "f110ce728506cd3115d1e343a77d67af"
+  },
   "build_reproducibility": null,
-  "pypi_verification": null
+  "pypi_verification": {
+    "status": "pass",
+    "version": "16.0.0",
+    "url": "https://pypi.org/project/openomicsbench/16.0.0/",
+    "files": [
+      {
+        "filename": "openomicsbench-16.0.0-py3-none-any.whl",
+        "bytes": 46641505,
+        "sha256": "ce1b5a2d1942f1d768bbacdcfb7d8a64ee6a86cd5de7ae0cf8b987de8cbed420",
+        "file_set_match": true,
+        "normalized_content_match": true,
+        "comparison_scope": "All 367 wheel payload members match the independently built clean-install wheel outside generated dist-info metadata. The published file is byte-identical to the hosted build artifact."
+      },
+      {
+        "filename": "openomicsbench-16.0.0.tar.gz",
+        "bytes": 46471566,
+        "sha256": "d1cd81ec9a16eab5ac2d91ac54a27c28092e53339ab72c0468f92ba424d7b040",
+        "file_set_match": true,
+        "normalized_content_match": true,
+        "comparison_scope": "All 417 non-generated source members match the tagged Git blobs. The published file is byte-identical to the hosted build artifact."
+      }
+    ]
+  }
 }
