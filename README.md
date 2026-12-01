@@ -8,7 +8,7 @@
 [![Bioconda license](https://anaconda.org/bioconda/openomicsbench/badges/license.svg)](https://anaconda.org/bioconda/openomicsbench)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/openomicsbench.svg?label=downloads&color=brightgreen)](https://anaconda.org/bioconda/openomicsbench)
 
-OpenOmicsBench 15.0.0 includes the collection and examples on this page. It is available from [PyPI](https://pypi.org/project/openomicsbench/15.0.0/) and [Bioconda](https://anaconda.org/bioconda/openomicsbench/files?version=15.0.0).
+OpenOmicsBench 16.0.0 adds a redesigned site, 15 synthetic benchmark datasets, a local browser Workbench, and offline tools for scoring, held-out validation, and CI regression checks. [GitHub release](https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.0) · [PyPI package](https://pypi.org/project/openomicsbench/16.0.0/) · [Browser Workbench](https://vxxqv.github.io/openomicsbench/workbench.html)
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
@@ -17,6 +17,8 @@ OpenOmicsBench is a compact benchmark collection and local toolkit for bioinform
 The installed `omicsbench list` command shows 33 records. It also includes the synthetic bulk RNA-seq smoke fixture `fixture-001` and the original-source link `rnaseq-001`.
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
+
+Use the [benchmark lab guide](docs/benchmark-lab.md) to compare rankers across known labels, audit a tied top-k cutoff, or carry a locked threshold into held-out data. The browser Workbench accepts local CSVs and exports aggregate reports you can compare in CI.
 
 [Explore the abundance demo](https://vxxqv.github.io/openomicsbench/abundance.html) to see how label recovery and abundance agreement differ. Each example includes downloadable tables, a JSON report, and a link you can share.
 
@@ -45,14 +47,14 @@ The package runs offline after installation. Sequence files stay on the local co
 OpenOmicsBench requires Python 3.11 or newer.
 
 ```sh
-python -m pip install openomicsbench==15.0.0
+python -m pip install openomicsbench==16.0.0
 omicsbench --version
 omicsbench demo my-first-run
 ```
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
-To install the same release from Bioconda in a fresh environment:
+To install the verified 15.0.0 Bioconda build in a fresh environment, use the commands below. Use the 16.0.0 PyPI build for the Benchmark Lab commands on this page.
 
 ```sh
 conda create -n openomicsbench --override-channels --strict-channel-priority -c conda-forge -c bioconda python=3.12 openomicsbench=15.0.0

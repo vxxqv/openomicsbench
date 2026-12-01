@@ -1,5 +1,16 @@
 # Changes
 
+## 16.0.0
+
+- Redesigned the homepage with task-based starting points, live catalog counts, and links to interactive examples.
+- Added 15 original synthetic ranking datasets covering imbalance, tied scores, cutoff changes, group reversals, and other decision problems.
+- Added a browser lab with case search, live threshold and shortlist controls, precision–recall curves, group comparisons, downloadable datasets and reports, and shareable configurations.
+- Added `omicsbench lab` for offline scoring, with tie-aware AP and AUROC, threshold sweeps, group results for bundled cases, top-k bounds, and optional paired bootstrap intervals.
+- Added cutoff planning under explicit error budgets, probability calibration, and data audits with stable input fingerprints. CLI tools accept local truth, score and group tables. Bundled cases export as reusable CSV archives.
+- Added a private browser Workbench for uploading or pasting multiple score tables. It exports aggregate JSON and CSV and accepts a handoff from any of the 15 synthetic cases.
+- Added a held-out evaluation workflow with reproducible or explicit splits and locked thresholds, and a CI guard for comparing evaluation receipts on the same labels and groups.
+- Added deterministic dataset generation, Python and JavaScript checks, and a Chromium test of the new lab workflow.
+
 ## 15.0.0
 
 Six sourced single-cell RNA-seq cases from the CellBench study expand the catalog to 31 objects. Three platforms and three technical plates are represented; all six cases come from one study and are not independent cohorts. Counts, cell labels, source hashes, reference-identifier checks, transformations and reuse notices are recorded for each case. A separate five-line source was audited but withheld because its feature naming did not meet this release's reference rule.

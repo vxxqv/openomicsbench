@@ -34,6 +34,10 @@ jobs:
         env:
           PYTHONPATH: src
         run: python scripts/build_abundance_demo.py build/pages
+      - name: Build the benchmark lab
+        env:
+          PYTHONPATH: src
+        run: python scripts/build_benchmark_lab.py build/pages
       - name: Capture release scorecard
         env:
           GITHUB_TOKEN: ${{ github.token }}

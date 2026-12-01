@@ -6,7 +6,7 @@
       "orcid": "0009-0005-1859-5107"
     }
   ],
-  "description": "OpenOmicsBench provides traceable offline benchmarks and processed-result assessments for RNA-seq, single-cell labels, DNA and protein sequences, genomic intervals and synthetic read-level taxonomy. Version 15 adds six sourced single-cell cases from one CellBench study, alongside the existing 16 bulk RNA-seq objects and synthetic fixtures. It adds reports for clusters and annotations, region-limited small variants, chromatin peaks and peptide identifications, plus optional AnnData export. The searchable catalog contains 31 objects. Source labels and declared references support bounded comparisons; they do not establish general biological ground truth.",
+  "description": "OpenOmicsBench provides offline benchmarks and processed-result assessments for bulk and single-cell RNA-seq, sequences, genomic intervals and synthetic taxonomy. Version 16 adds a redesigned website and an interactive benchmark lab with 15 original synthetic ranking datasets. The offline toolkit scores aligned feature tables, reports ranking and threshold metrics, bounds top-k precision when scores tie, and estimates paired bootstrap differences. The biological catalog provides bounded comparisons against declared reference analyses.",
   "upload_type": "software",
   "access_right": "open",
   "license": "Apache-2.0",

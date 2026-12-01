@@ -114,6 +114,11 @@ jobs:
           /tmp/openomicsbench-smoke/bin/omicsbench suite gate /tmp/openomicsbench-evaluate.json /tmp/openomicsbench-policy.json --json /tmp/openomicsbench-gate.json
           /tmp/openomicsbench-smoke/bin/omicsbench suite trend --run first=/tmp/openomicsbench-evaluate.json --run second=/tmp/openomicsbench-evaluate.json --html /tmp/openomicsbench-trend.html
           /tmp/openomicsbench-smoke/bin/omicsbench evidence verify /tmp/openomicsbench-evidence.zip
+          /tmp/openomicsbench-smoke/bin/omicsbench lab list > /tmp/openomicsbench-lab-cases.json
+          /tmp/openomicsbench-smoke/bin/python -c 'import json; assert len(json.load(open("/tmp/openomicsbench-lab-cases.json"))) == 15'
+          /tmp/openomicsbench-smoke/bin/omicsbench lab run group-reversal --top-k 5 > /tmp/openomicsbench-lab-report.json
+          /tmp/openomicsbench-smoke/bin/omicsbench lab guard /tmp/openomicsbench-lab-report.json /tmp/openomicsbench-lab-report.json --max-drop average_precision=0 --max-drop top_k_precision=0
+          /tmp/openomicsbench-smoke/bin/omicsbench lab holdout group-reversal --min-precision 0.65 --min-recall 0.25 --seed 11
       - uses: actions/upload-artifact@v7
         with:
           name: python-package
