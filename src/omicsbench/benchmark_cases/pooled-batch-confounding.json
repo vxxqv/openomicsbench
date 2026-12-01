@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "id": "pooled-batch-confounding",
+  "title": "A batch shortcut looks good when pooled",
+  "description": "One batch contains 16 signals and the other contains four. The batch proxy gives every feature in a batch the same score.",
+  "challenge": "Does the batch proxy rank signals above background within either batch, even if its pooled ranking looks useful?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Two equal-sized batches have different signal prevalence. The comparison scorer cycles through the same per-label score sets in both batches.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 0,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 0,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 1,
+      "group": "high-prevalence"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 1,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-25",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-26",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-27",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-28",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-29",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-30",
+      "is_signal": 1,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-31",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-32",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-33",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-34",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-35",
+      "is_signal": 1,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-36",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-37",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-38",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-39",
+      "is_signal": 1,
+      "group": "low-prevalence"
+    },
+    {
+      "feature_id": "feature-40",
+      "is_signal": 0,
+      "group": "low-prevalence"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Batch proxy",
+      "scores": {
+        "feature-01": 0.82,
+        "feature-02": 0.82,
+        "feature-03": 0.82,
+        "feature-04": 0.82,
+        "feature-05": 0.82,
+        "feature-06": 0.82,
+        "feature-07": 0.82,
+        "feature-08": 0.82,
+        "feature-09": 0.82,
+        "feature-10": 0.82,
+        "feature-11": 0.82,
+        "feature-12": 0.82,
+        "feature-13": 0.82,
+        "feature-14": 0.82,
+        "feature-15": 0.82,
+        "feature-16": 0.82,
+        "feature-17": 0.82,
+        "feature-18": 0.82,
+        "feature-19": 0.82,
+        "feature-20": 0.82,
+        "feature-21": 0.18,
+        "feature-22": 0.18,
+        "feature-23": 0.18,
+        "feature-24": 0.18,
+        "feature-25": 0.18,
+        "feature-26": 0.18,
+        "feature-27": 0.18,
+        "feature-28": 0.18,
+        "feature-29": 0.18,
+        "feature-30": 0.18,
+        "feature-31": 0.18,
+        "feature-32": 0.18,
+        "feature-33": 0.18,
+        "feature-34": 0.18,
+        "feature-35": 0.18,
+        "feature-36": 0.18,
+        "feature-37": 0.18,
+        "feature-38": 0.18,
+        "feature-39": 0.18,
+        "feature-40": 0.18
+      }
+    },
+    {
+      "name": "Feature scorer",
+      "scores": {
+        "feature-01": 0.78,
+        "feature-02": 0.63,
+        "feature-03": 0.54,
+        "feature-04": 0.57,
+        "feature-05": 0.48,
+        "feature-06": 0.78,
+        "feature-07": 0.63,
+        "feature-08": 0.57,
+        "feature-09": 0.43,
+        "feature-10": 0.48,
+        "feature-11": 0.78,
+        "feature-12": 0.63,
+        "feature-13": 0.57,
+        "feature-14": 0.31,
+        "feature-15": 0.48,
+        "feature-16": 0.78,
+        "feature-17": 0.63,
+        "feature-18": 0.57,
+        "feature-19": 0.2,
+        "feature-20": 0.48,
+        "feature-21": 0.54,
+        "feature-22": 0.43,
+        "feature-23": 0.78,
+        "feature-24": 0.31,
+        "feature-25": 0.2,
+        "feature-26": 0.54,
+        "feature-27": 0.43,
+        "feature-28": 0.31,
+        "feature-29": 0.2,
+        "feature-30": 0.63,
+        "feature-31": 0.54,
+        "feature-32": 0.43,
+        "feature-33": 0.31,
+        "feature-34": 0.2,
+        "feature-35": 0.57,
+        "feature-36": 0.54,
+        "feature-37": 0.43,
+        "feature-38": 0.31,
+        "feature-39": 0.48,
+        "feature-40": 0.2
+      }
+    }
+  ]
+}

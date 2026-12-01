@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "top-k-tradeoff",
+  "title": "Shortlist precision versus recovery",
+  "description": "One method puts five signals at the very top but places the other five last. The second method brings all ten into its first 12 features.",
+  "challenge": "Which method wins at five reviewed features, and does the winner change when you compare average precision?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Fixed label and ranking orders produce a reversal between precision at five and average precision across all 30 features.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-25",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-26",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-27",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-28",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-29",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-30",
+      "is_signal": 0,
+      "group": "all"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Shortlist specialist",
+      "scores": {
+        "feature-01": 0.98,
+        "feature-02": 0.83,
+        "feature-03": 0.8,
+        "feature-04": 0.95,
+        "feature-05": 0.77,
+        "feature-06": 0.74,
+        "feature-07": 0.92,
+        "feature-08": 0.71,
+        "feature-09": 0.68,
+        "feature-10": 0.89,
+        "feature-11": 0.65,
+        "feature-12": 0.62,
+        "feature-13": 0.86,
+        "feature-14": 0.59,
+        "feature-15": 0.56,
+        "feature-16": 0.23,
+        "feature-17": 0.53,
+        "feature-18": 0.5,
+        "feature-19": 0.2,
+        "feature-20": 0.47,
+        "feature-21": 0.44,
+        "feature-22": 0.17,
+        "feature-23": 0.41,
+        "feature-24": 0.38,
+        "feature-25": 0.14,
+        "feature-26": 0.35,
+        "feature-27": 0.32,
+        "feature-28": 0.11,
+        "feature-29": 0.29,
+        "feature-30": 0.26
+      }
+    },
+    {
+      "name": "Recovery specialist",
+      "scores": {
+        "feature-01": 0.98,
+        "feature-02": 0.95,
+        "feature-03": 0.89,
+        "feature-04": 0.92,
+        "feature-05": 0.62,
+        "feature-06": 0.59,
+        "feature-07": 0.86,
+        "feature-08": 0.56,
+        "feature-09": 0.53,
+        "feature-10": 0.83,
+        "feature-11": 0.5,
+        "feature-12": 0.47,
+        "feature-13": 0.8,
+        "feature-14": 0.44,
+        "feature-15": 0.41,
+        "feature-16": 0.77,
+        "feature-17": 0.38,
+        "feature-18": 0.35,
+        "feature-19": 0.74,
+        "feature-20": 0.32,
+        "feature-21": 0.29,
+        "feature-22": 0.71,
+        "feature-23": 0.26,
+        "feature-24": 0.23,
+        "feature-25": 0.68,
+        "feature-26": 0.2,
+        "feature-27": 0.17,
+        "feature-28": 0.65,
+        "feature-29": 0.14,
+        "feature-30": 0.11
+      }
+    }
+  ]
+}

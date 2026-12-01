@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "f1-switch",
+  "title": "The better F1 depends on the cutoff",
+  "description": "The conservative scorer gives high scores to four signals. The moderate scorer gives useful scores to all eight.",
+  "challenge": "Compare the two F1 scores at cutoffs 0.50 and 0.85. Does the preferred scorer change?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Two fixed score vectors place different numbers of positives and false positives above two common thresholds.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 0,
+      "group": "all"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Conservative scorer",
+      "scores": {
+        "feature-01": 0.95,
+        "feature-02": 0.78,
+        "feature-03": 0.92,
+        "feature-04": 0.73,
+        "feature-05": 0.87,
+        "feature-06": 0.63,
+        "feature-07": 0.85,
+        "feature-08": 0.53,
+        "feature-09": 0.46,
+        "feature-10": 0.32,
+        "feature-11": 0.43,
+        "feature-12": 0.29,
+        "feature-13": 0.41,
+        "feature-14": 0.22,
+        "feature-15": 0.35,
+        "feature-16": 0.13
+      }
+    },
+    {
+      "name": "Moderate scorer",
+      "scores": {
+        "feature-01": 0.91,
+        "feature-02": 0.71,
+        "feature-03": 0.78,
+        "feature-04": 0.7,
+        "feature-05": 0.77,
+        "feature-06": 0.43,
+        "feature-07": 0.76,
+        "feature-08": 0.37,
+        "feature-09": 0.75,
+        "feature-10": 0.35,
+        "feature-11": 0.74,
+        "feature-12": 0.28,
+        "feature-13": 0.72,
+        "feature-14": 0.21,
+        "feature-15": 0.65,
+        "feature-16": 0.16
+      }
+    }
+  ]
+}

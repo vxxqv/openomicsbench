@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "id": "class-imbalance",
+  "title": "High accuracy, missed signals",
+  "description": "Five of 64 features are signals. A constant low score can look strong when most features are background.",
+  "challenge": "At a 0.50 threshold, which method finds the most signals, and what happens to precision?",
+  "provenance": {
+    "kind": "deterministic-synthetic",
+    "generator": "workflows/build_benchmark_lab_cases.py",
+    "design": "Five fixed signal positions. A flat baseline, a selective ranking with one early false positive, and a broader screen.",
+    "scope": "Original abstract feature labels and scores for exploring binary evaluation."
+  },
+  "features": [
+    {
+      "feature_id": "feature-01",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-02",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-03",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-04",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-05",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-06",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-07",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-08",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-09",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-10",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-11",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-12",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-13",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-14",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-15",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-16",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-17",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-18",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-19",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-20",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-21",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-22",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-23",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-24",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-25",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-26",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-27",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-28",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-29",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-30",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-31",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-32",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-33",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-34",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-35",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-36",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-37",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-38",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-39",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-40",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-41",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-42",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-43",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-44",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-45",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-46",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-47",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-48",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-49",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-50",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-51",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-52",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-53",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-54",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-55",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-56",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-57",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-58",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-59",
+      "is_signal": 1,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-60",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-61",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-62",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-63",
+      "is_signal": 0,
+      "group": "all"
+    },
+    {
+      "feature_id": "feature-64",
+      "is_signal": 0,
+      "group": "all"
+    }
+  ],
+  "methods": [
+    {
+      "name": "Flat baseline",
+      "scores": {
+        "feature-01": 0.08,
+        "feature-02": 0.08,
+        "feature-03": 0.08,
+        "feature-04": 0.08,
+        "feature-05": 0.08,
+        "feature-06": 0.08,
+        "feature-07": 0.08,
+        "feature-08": 0.08,
+        "feature-09": 0.08,
+        "feature-10": 0.08,
+        "feature-11": 0.08,
+        "feature-12": 0.08,
+        "feature-13": 0.08,
+        "feature-14": 0.08,
+        "feature-15": 0.08,
+        "feature-16": 0.08,
+        "feature-17": 0.08,
+        "feature-18": 0.08,
+        "feature-19": 0.08,
+        "feature-20": 0.08,
+        "feature-21": 0.08,
+        "feature-22": 0.08,
+        "feature-23": 0.08,
+        "feature-24": 0.08,
+        "feature-25": 0.08,
+        "feature-26": 0.08,
+        "feature-27": 0.08,
+        "feature-28": 0.08,
+        "feature-29": 0.08,
+        "feature-30": 0.08,
+        "feature-31": 0.08,
+        "feature-32": 0.08,
+        "feature-33": 0.08,
+        "feature-34": 0.08,
+        "feature-35": 0.08,
+        "feature-36": 0.08,
+        "feature-37": 0.08,
+        "feature-38": 0.08,
+        "feature-39": 0.08,
+        "feature-40": 0.08,
+        "feature-41": 0.08,
+        "feature-42": 0.08,
+        "feature-43": 0.08,
+        "feature-44": 0.08,
+        "feature-45": 0.08,
+        "feature-46": 0.08,
+        "feature-47": 0.08,
+        "feature-48": 0.08,
+        "feature-49": 0.08,
+        "feature-50": 0.08,
+        "feature-51": 0.08,
+        "feature-52": 0.08,
+        "feature-53": 0.08,
+        "feature-54": 0.08,
+        "feature-55": 0.08,
+        "feature-56": 0.08,
+        "feature-57": 0.08,
+        "feature-58": 0.08,
+        "feature-59": 0.08,
+        "feature-60": 0.08,
+        "feature-61": 0.08,
+        "feature-62": 0.08,
+        "feature-63": 0.08,
+        "feature-64": 0.08
+      }
+    },
+    {
+      "name": "Selective ranking",
+      "scores": {
+        "feature-01": 0.06,
+        "feature-02": 0.17,
+        "feature-03": 0.28,
+        "feature-04": 0.12,
+        "feature-05": 0.91,
+        "feature-06": 0.07,
+        "feature-07": 0.18,
+        "feature-08": 0.29,
+        "feature-09": 0.13,
+        "feature-10": 0.24,
+        "feature-11": 0.08,
+        "feature-12": 0.19,
+        "feature-13": 0.3,
+        "feature-14": 0.14,
+        "feature-15": 0.25,
+        "feature-16": 0.09,
+        "feature-17": 0.2,
+        "feature-18": 0.77,
+        "feature-19": 0.15,
+        "feature-20": 0.26,
+        "feature-21": 0.1,
+        "feature-22": 0.21,
+        "feature-23": 0.32,
+        "feature-24": 0.16,
+        "feature-25": 0.27,
+        "feature-26": 0.11,
+        "feature-27": 0.22,
+        "feature-28": 0.06,
+        "feature-29": 0.63,
+        "feature-30": 0.28,
+        "feature-31": 0.12,
+        "feature-32": 0.23,
+        "feature-33": 0.07,
+        "feature-34": 0.18,
+        "feature-35": 0.95,
+        "feature-36": 0.13,
+        "feature-37": 0.24,
+        "feature-38": 0.08,
+        "feature-39": 0.19,
+        "feature-40": 0.3,
+        "feature-41": 0.14,
+        "feature-42": 0.55,
+        "feature-43": 0.09,
+        "feature-44": 0.2,
+        "feature-45": 0.31,
+        "feature-46": 0.15,
+        "feature-47": 0.26,
+        "feature-48": 0.1,
+        "feature-49": 0.21,
+        "feature-50": 0.32,
+        "feature-51": 0.16,
+        "feature-52": 0.27,
+        "feature-53": 0.11,
+        "feature-54": 0.22,
+        "feature-55": 0.06,
+        "feature-56": 0.17,
+        "feature-57": 0.28,
+        "feature-58": 0.12,
+        "feature-59": 0.38,
+        "feature-60": 0.07,
+        "feature-61": 0.18,
+        "feature-62": 0.29,
+        "feature-63": 0.13,
+        "feature-64": 0.24
+      }
+    },
+    {
+      "name": "High-recall screen",
+      "scores": {
+        "feature-01": 0.9,
+        "feature-02": 0.15,
+        "feature-03": 0.22,
+        "feature-04": 0.29,
+        "feature-05": 0.85,
+        "feature-06": 0.14,
+        "feature-07": 0.21,
+        "feature-08": 0.28,
+        "feature-09": 0.91,
+        "feature-10": 0.13,
+        "feature-11": 0.2,
+        "feature-12": 0.27,
+        "feature-13": 0.95,
+        "feature-14": 0.12,
+        "feature-15": 0.19,
+        "feature-16": 0.26,
+        "feature-17": 0.92,
+        "feature-18": 0.86,
+        "feature-19": 0.18,
+        "feature-20": 0.25,
+        "feature-21": 0.96,
+        "feature-22": 0.1,
+        "feature-23": 0.17,
+        "feature-24": 0.24,
+        "feature-25": 0.93,
+        "feature-26": 0.09,
+        "feature-27": 0.16,
+        "feature-28": 0.23,
+        "feature-29": 0.85,
+        "feature-30": 0.08,
+        "feature-31": 0.15,
+        "feature-32": 0.22,
+        "feature-33": 0.94,
+        "feature-34": 0.36,
+        "feature-35": 0.14,
+        "feature-36": 0.21,
+        "feature-37": 0.91,
+        "feature-38": 0.35,
+        "feature-39": 0.13,
+        "feature-40": 0.2,
+        "feature-41": 0.95,
+        "feature-42": 0.86,
+        "feature-43": 0.12,
+        "feature-44": 0.19,
+        "feature-45": 0.92,
+        "feature-46": 0.33,
+        "feature-47": 0.11,
+        "feature-48": 0.18,
+        "feature-49": 0.96,
+        "feature-50": 0.32,
+        "feature-51": 0.1,
+        "feature-52": 0.17,
+        "feature-53": 0.93,
+        "feature-54": 0.31,
+        "feature-55": 0.09,
+        "feature-56": 0.16,
+        "feature-57": 0.9,
+        "feature-58": 0.3,
+        "feature-59": 0.87,
+        "feature-60": 0.15,
+        "feature-61": 0.94,
+        "feature-62": 0.29,
+        "feature-63": 0.36,
+        "feature-64": 0.14
+      }
+    }
+  ]
+}
