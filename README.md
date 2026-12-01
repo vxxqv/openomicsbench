@@ -8,7 +8,7 @@
 [![Bioconda license](https://anaconda.org/bioconda/openomicsbench/badges/license.svg)](https://anaconda.org/bioconda/openomicsbench)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/openomicsbench.svg?label=downloads&color=brightgreen)](https://anaconda.org/bioconda/openomicsbench)
 
-OpenOmicsBench 16.0.0 adds a redesigned site, 15 synthetic benchmark datasets, a local browser Workbench, and offline tools for scoring, held-out validation, and CI regression checks. [GitHub release](https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.0) · [PyPI package](https://pypi.org/project/openomicsbench/16.0.0/) · [Browser Workbench](https://vxxqv.github.io/openomicsbench/workbench.html)
+OpenOmicsBench 16.0.0 adds a redesigned site, 15 synthetic benchmark datasets, a local browser Workbench, and offline tools for scoring, held-out validation, and CI regression checks. [GitHub release](https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.0) · [PyPI package](https://pypi.org/project/openomicsbench/16.0.0/) · [Bioconda package](https://anaconda.org/bioconda/openomicsbench/files) · [Browser Workbench](https://vxxqv.github.io/openomicsbench/workbench.html)
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
@@ -54,12 +54,14 @@ omicsbench demo my-first-run
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
-To install the verified 15.0.0 Bioconda build in a fresh environment, use the commands below. Use the 16.0.0 PyPI build for the Benchmark Lab commands on this page.
+To install OpenOmicsBench 16.0.0 from Bioconda, create a fresh environment on Linux or macOS. On Windows, run these commands in WSL or use the pip install above from native Windows.
 
 ```sh
-conda create -n openomicsbench --override-channels --strict-channel-priority -c conda-forge -c bioconda python=3.12 openomicsbench=15.0.0
+conda create -n openomicsbench --override-channels --strict-channel-priority \
+  -c conda-forge -c bioconda python=3.12 openomicsbench=16.0.0
 conda activate openomicsbench
 python -m omicsbench --version
+python -m omicsbench lab list
 ```
 
 In the Conda environment, use `python -m omicsbench` in place of `omicsbench` in the examples below.
