@@ -131,7 +131,7 @@ omicsbench demo my-first-run</code></pre>
             <div class="terminal-top"><span>Bioconda 16.0.0</span><span>Python 3.12</span></div>
             <pre><code>conda create -n openomicsbench \
   --override-channels --strict-channel-priority \
-  -c conda-forge -c bioconda \
+  -c conda-forge -c bioconda/label/main \
   python=3.12 openomicsbench=16.0.0
 conda activate openomicsbench
 python -m omicsbench --version
