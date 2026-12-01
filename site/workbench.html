@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Compare ranking methods against known labels in your browser. Inspect thresholds, groups, shortlists and calibration, then download an aggregate report.">
+  <title>Scoring workbench · OpenOmicsBench</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script type="module" src="workbench.mjs"></script>
+</head>
+<body class="ranking-workbench">
+  <a class="wb-skip" href="#comparison">Skip to comparison</a>
+  <header class="wb-header">
+    <div class="wb-shell wb-nav">
+      <a class="wb-brand" href="./"><span aria-hidden="true"></span>OpenOmicsBench</a>
+      <nav aria-label="Main">
+        <a href="./#collection">Dataset library</a>
+        <a href="lab.html">Benchmark lab</a>
+        <a href="workbench.html" aria-current="page">Workbench</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="wb-hero">
+      <div class="wb-shell wb-intro">
+        <div>
+          <p class="wb-label">Scoring workbench</p>
+          <h1>Put your scores to the test.</h1>
+          <p class="wb-deck">Compare ranking methods against the same labels. Inspect threshold calls, tied shortlists, and group-by-group results.</p>
+        </div>
+        <div class="wb-try">
+          <h2>Start with a worked example</h2>
+          <p>Two methods rank the same eight synthetic features, with one tie at the shortlist boundary.</p>
+          <button class="wb-button wb-lime" type="button" id="load-sample" disabled>Load synthetic example</button>
+        </div>
+      </div>
+    </section>
+    <div class="wb-shell wb-section" id="comparison">
+      <section class="wb-inputs" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Comparison inputs</h2>
+        <p class="wb-muted">Paste CSV or open files. Each table uses the same feature IDs, one row per ID. Inputs stay in this tab.</p>
+        <noscript><p>The scoring workbench requires JavaScript.</p></noscript>
+        <form id="workbench-form" novalidate>
+          <div class="wb-card">
+            <h3>Reference labels</h3>
+            <div class="wb-table-input">
+              <label for="truth-csv">Truth CSV <code>feature_id,is_signal</code></label>
+              <textarea id="truth-csv" name="truth-csv" rows="4" autocomplete="off" spellcheck="false" placeholder="feature_id,is_signal" required></textarea>
+              <label class="wb-file-label" for="truth-file">Open truth CSV</label>
+              <input type="file" accept=".csv,text/csv" id="truth-file" name="truth-file">
+              <small>Use 1 for a positive label and 0 for a negative label.</small>
+            </div>
+            <details class="wb-optional">
+              <summary>Groups CSV <span>Optional</span></summary>
+              <div class="wb-table-input">
+                <label for="groups-csv">Group assignments <code>feature_id,group</code></label>
+                <textarea id="groups-csv" name="groups-csv" rows="3" autocomplete="off" spellcheck="false" placeholder="feature_id,group"></textarea>
+                <label class="wb-file-label" for="groups-file">Open groups CSV</label>
+                <input type="file" accept=".csv,text/csv" id="groups-file" name="groups-file">
+              </div>
+            </details>
+          </div>
+          <div class="wb-card">
+            <h3>Methods</h3>
+            <p class="wb-muted">Supply a score for each feature. Higher scores rank first.</p>
+            <div id="method-list"></div>
+            <button class="wb-button wb-outline" type="button" id="add-method" disabled>Add method</button>
+          </div>
+          <div class="wb-card">
+            <h3>Comparison settings</h3>
+            <div class="wb-settings">
+              <label for="threshold">Call threshold<input type="number" id="threshold" name="threshold" value="0.5" step="any" required></label>
+              <label for="top-k">Shortlist size<input type="number" id="top-k" name="top-k" min="1" step="1" placeholder="Auto"></label>
+              <label for="calibration-bins">Calibration bins<input type="number" id="calibration-bins" name="calibration-bins" min="1" max="100" value="5" step="1" required></label>
+            </div>
+            <small>Calls count scores at or above the threshold. Auto shortlists use up to five features.</small>
+          </div>
+          <div class="wb-form-actions">
+            <button class="wb-button" type="submit" id="run-comparison" disabled>Run comparison</button>
+            <button class="wb-button wb-outline" type="button" id="clear-workbench" disabled>Clear</button>
+          </div>
+        </form>
+      </section>
+      <section class="wb-report" id="report" aria-labelledby="report-heading">
+        <header class="wb-report-head">
+          <h2 id="report-heading" tabindex="-1">Comparison report</h2>
+          <p id="workbench-status" role="status">Add CSV inputs or load the synthetic example.</p>
+        </header>
+        <div id="report-empty" class="wb-report-empty">
+          <div aria-hidden="true" class="wb-sample-chart"><span></span><span></span><span></span><span></span><span></span></div>
+          <p>Run a comparison to see the ranking and threshold results here.</p>
+        </div>
+        <div id="report-results" hidden>
+          <div class="wb-report-downloads">
+            <button class="wb-button wb-outline" type="button" id="download-json" disabled>Download JSON</button>
+            <button class="wb-button wb-outline" type="button" id="download-csv" disabled>Download CSV</button>
+            <small>Exports contain summary metrics and labels for methods and groups.</small>
+            <small class="wb-scroll-hint">Scroll tables sideways to see all columns.</small>
+          </div>
+          <div id="report-content"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wb-footer">
+    <div class="wb-shell"><a href="./">OpenOmicsBench</a><a href="https://github.com/vxxqv/openomicsbench">Source on GitHub ↗</a></div>
+  </footer>
+  <template id="method-template">
+    <fieldset class="wb-method">
+      <legend></legend>
+      <div class="wb-method-name">
+        <label>Method name<input type="text" name="method-name" autocomplete="off" required></label>
+        <button class="wb-button wb-outline" type="button" data-remove-method>Remove</button>
+      </div>
+      <div class="wb-table-input">
+        <label>Scores CSV <code>feature_id,score</code></label>
+        <textarea name="method-csv" rows="3" autocomplete="off" spellcheck="false" placeholder="feature_id,score" required></textarea>
+        <label class="wb-file-label">Open scores CSV</label>
+        <input type="file" name="method-file" accept=".csv,text/csv">
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>
