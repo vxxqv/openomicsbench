@@ -40,7 +40,7 @@ jobs:
           "$micromamba" --no-rc create --yes --prefix "$VERIFY_PREFIX" \
             --override-channels --strict-channel-priority \
             -c https://conda.anaconda.org/conda-forge \
-            -c https://conda.anaconda.org/bioconda \
+            -c https://conda.anaconda.org/bioconda/label/main \
             python=3.12 openomicsbench=16.0.0 \
             --json | tee "$EVIDENCE_DIR/install.json"
 
