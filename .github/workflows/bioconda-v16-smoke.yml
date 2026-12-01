@@ -1,0 +1,142 @@
+name: Verify public Bioconda v16 install
+
+on:
+  push:
+    branches:
+      - verify/bioconda-v16
+
+permissions: {}
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: ""
+      PYTHONNOUSERSITE: "1"
+    steps:
+      - name: Set isolated verification paths
+        shell: bash
+        run: |
+          {
+            echo "MAMBA_ROOT_PREFIX=$RUNNER_TEMP/bioconda-v16-mamba"
+            echo "VERIFY_PREFIX=$RUNNER_TEMP/bioconda-v16-env"
+            echo "EVIDENCE_DIR=$RUNNER_TEMP/bioconda-v16-evidence"
+          } >> "$GITHUB_ENV"
+
+      - name: Install the published package in a clean environment
+        shell: bash
+        run: |
+          mkdir -p "$EVIDENCE_DIR" "$RUNNER_TEMP/bioconda-v16-bin"
+          cd "$RUNNER_TEMP/bioconda-v16-bin"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.9.0-0.tar.bz2 \
+            --output micromamba.tar.bz2
+          printf '%s  %s\n' 8761c382127e6363bd9e0a2451aa3ef90d071a79133f736e2f759a3bf13040dd micromamba.tar.bz2 \
+            | sha256sum --check
+          tar -xjf micromamba.tar.bz2 bin/micromamba
+          micromamba="$PWD/bin/micromamba"
+          "$micromamba" --version | tee "$EVIDENCE_DIR/micromamba-version.txt"
+          "$micromamba" --no-rc create --yes --prefix "$VERIFY_PREFIX" \
+            --override-channels --strict-channel-priority \
+            -c https://conda.anaconda.org/conda-forge \
+            -c https://conda.anaconda.org/bioconda \
+            python=3.12 openomicsbench=16.0.0 \
+            --json | tee "$EVIDENCE_DIR/install.json"
+
+      - name: Run the installed CLI and check the public package identity
+        shell: bash
+        run: |
+          cd "$EVIDENCE_DIR"
+          micromamba="$RUNNER_TEMP/bioconda-v16-bin/bin/micromamba"
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" \
+            omicsbench --version | tee version.txt
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" \
+            python -m omicsbench --version | tee module-version.txt
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" \
+            omicsbench lab list > lab-list.json
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" \
+            omicsbench lab run group-reversal --threshold 0.65 --top-k 5 > group-reversal.json
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" \
+            python -m omicsbench demo "$RUNNER_TEMP/bioconda-v16-demo"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://api.anaconda.org/release/bioconda/openomicsbench/16.0.0 \
+            --output anaconda-release.json
+          "$micromamba" --no-rc run --prefix "$VERIFY_PREFIX" python - <<'PY'
+          from datetime import datetime, timezone
+          from importlib.metadata import version
+          import json
+          from math import isclose
+          import os
+          from pathlib import Path
+          import platform
+          import sys
+          from urllib.parse import urlparse
+
+          import omicsbench
+
+          prefix = Path(os.environ["VERIFY_PREFIX"])
+          records = list((prefix / "conda-meta").glob("openomicsbench-16.0.0-*.json"))
+          assert len(records) == 1, records
+          package = json.loads(records[0].read_text())
+          assert package["version"] == version("openomicsbench") == "16.0.0"
+          assert Path(omicsbench.__file__).resolve().is_relative_to(prefix.resolve())
+          assert sys.platform == "linux" and sys.version_info[:2] == (3, 12)
+          assert Path("version.txt").read_text().strip() == "16.0.0"
+          assert Path("module-version.txt").read_text().strip() == "16.0.0"
+          demo = Path(os.environ["RUNNER_TEMP"]) / "bioconda-v16-demo"
+          for artifact in ("report.html", "report.json", "evidence.zip"):
+              assert (demo / artifact).stat().st_size > 0
+          source = urlparse(package["url"])
+          assert source.scheme == "https" and source.netloc == "conda.anaconda.org", source
+          assert source.path in {
+              f"/bioconda/noarch/{package['fn']}",
+              f"/bioconda/label/main/noarch/{package['fn']}",
+          }, source
+          distributions = json.loads(Path("anaconda-release.json").read_text())["distributions"]
+          published = [
+              item for item in distributions
+              if item["basename"] == f"noarch/{package['fn']}" and "main" in item["labels"]
+          ]
+          assert len(published) == 1 and published[0]["sha256"] == package["sha256"], published
+
+          cases = json.loads(Path("lab-list.json").read_text())
+          assert len({case["id"] for case in cases}) == len(cases) == 15
+          assert "group-reversal" in {case["id"] for case in cases}
+          report = json.loads(Path("group-reversal.json").read_text())
+          assert report["id"] == "group-reversal" and report["feature_count"] == 28
+          assert report["threshold"] == 0.65
+          assert report["truth_fingerprint_sha256"] == (
+              "80675b23dc86c5d0aa544fdad04e0c92b07107f0be7e743023d2de133c10fa89"
+          )
+          assert [method["name"] for method in report["methods"]] == ["Scorer A", "Scorer B"]
+          for method in report["methods"]:
+              assert method["top_k"]["k"] == 5
+              assert isclose(method["average_precision"], 0.8135269701059176)
+
+          evidence = {
+              "verified_at": datetime.now(timezone.utc).isoformat(),
+              "run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              "platform": platform.platform(),
+              "python": platform.python_version(),
+              "version": package["version"],
+              "package_url": package["url"],
+              "package_sha256": package["sha256"],
+              "case_count": len(cases),
+              "case_exercised": report["id"],
+              "feature_count": report["feature_count"],
+              "truth_fingerprint_sha256": report["truth_fingerprint_sha256"],
+              "demo_artifacts": ["report.html", "report.json", "evidence.zip"],
+          }
+          summary = json.dumps(evidence, indent=2)
+          Path("verification.json").write_text(summary + "\n")
+          print(summary)
+          PY
+
+      - name: Upload install evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openomicsbench-16-bioconda-linux-verification
+          path: ${{ env.EVIDENCE_DIR }}
+          retention-days: 30
