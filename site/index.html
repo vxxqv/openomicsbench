@@ -94,15 +94,23 @@
       <div class="wrap two-column start-grid">
         <div>
           <p class="section-index">03 / Get started</p>
-          <h2 id="start-title">From install to report in two commands.</h2>
+          <h2 id="start-title">Install OpenOmicsBench and run a demo.</h2>
           <p class="prose">The demo scores bundled reference answers against their own truth sets. It shows how the evaluator works; it is not a measurement of your method. For an RNA-seq test input, run <code>omicsbench rnaseq pack my-rna-test --id rnaseq-005</code>. Its count matrix, sample sheet and contrast are checked together; the example contains paired tumour and adjacent non-tumour samples.</p>
-          <a class="text-link" href="https://github.com/vxxqv/openomicsbench#readme">Full usage guide <span aria-hidden="true">↗</span></a>
+          <p class="prose">After the demo finishes, open <code>my-first-run/report.html</code> to compare all six example results.</p>
+          <a class="text-link" href="https://github.com/vxxqv/openomicsbench#install">Full installation and usage guide <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="terminal" aria-label="Installation commands">
-          <div class="terminal-top"><span>Terminal</span><span>Python 3.11+</span></div>
-          <pre><code><span class="prompt">$</span> python -m pip install openomicsbench
-<span class="prompt">$</span> omicsbench demo my-first-run</code></pre>
-          <div class="terminal-bottom">Open <code>my-first-run/report.html</code> to inspect all six comparisons.</div>
+        <div class="install-commands">
+          <div class="terminal" role="region" aria-label="Install from PyPI">
+            <div class="terminal-top"><span>PyPI</span><span>Python 3.11+</span></div>
+            <pre><code>python -m pip install openomicsbench==15.0.0
+omicsbench demo my-first-run</code></pre>
+          </div>
+          <div class="terminal" role="region" aria-label="Install from Bioconda">
+            <div class="terminal-top"><span>Bioconda</span><span>Python 3.12</span></div>
+            <pre><code>conda create -n openomicsbench --override-channels --strict-channel-priority -c conda-forge -c bioconda python=3.12 openomicsbench=15.0.0
+conda activate openomicsbench
+python -m omicsbench demo my-first-run</code></pre>
+          </div>
         </div>
       </div>
     </section>
