@@ -2,3 +2,22 @@
 .badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}.badges a{display:inline-flex;align-items:center}.badges img{display:block;height:20px;width:auto;max-width:100%}
 .star-note{font-size:14px;color:#555;margin:15px 0 0}.star-note a{color:#111;text-underline-offset:3px}
 .links-grid{grid-template-columns:repeat(3,1fr)}@media(max-width:850px){.links-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.links-grid{grid-template-columns:1fr}}
+
+.start-grid > * {
+  min-width: 0;
+}
+
+.start-grid .prose {
+  overflow-wrap: anywhere;
+}
+
+.install-commands {
+  display: grid;
+  gap: 22px;
+}
+
+.install-commands pre {
+  padding-block: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
