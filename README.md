@@ -58,7 +58,7 @@ To install OpenOmicsBench 16.0.0 from Bioconda, create a fresh environment on Li
 
 ```sh
 conda create -n openomicsbench --override-channels --strict-channel-priority \
-  -c conda-forge -c bioconda python=3.12 openomicsbench=16.0.0
+  -c conda-forge -c bioconda/label/main python=3.12 openomicsbench=16.0.0
 conda activate openomicsbench
 python -m omicsbench --version
 python -m omicsbench lab list
