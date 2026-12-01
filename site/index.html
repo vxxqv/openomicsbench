@@ -116,7 +116,8 @@
       <div class="wrap two-column start-grid">
         <div>
           <h2 id="start-title">Run the offline demo</h2>
-          <p class="prose">Install the stable release with pip or Bioconda. The demo scores bundled example answers against their reference sets and writes the reports to a new directory.</p>
+          <p class="prose">Install OpenOmicsBench 16.0.0 with pip or Bioconda. The demo scores bundled example answers against their reference sets and writes the reports to a new directory.</p>
+          <p class="prose">Use Bioconda on Linux or macOS. On Windows, use pip or run the Conda commands in WSL.</p>
           <p class="prose">Open <code>my-first-run/report.html</code> when it finishes. The same directory contains the machine-readable report and an evidence ZIP.</p>
           <a class="text-link" href="https://github.com/vxxqv/openomicsbench#install">Full installation and usage guide <span aria-hidden="true">↗</span></a>
         </div>
@@ -127,9 +128,13 @@
 omicsbench demo my-first-run</code></pre>
           </div>
           <div class="terminal" role="region" aria-label="Install from Bioconda">
-            <div class="terminal-top"><span>Bioconda 15.0.0</span><span>Python 3.12</span></div>
-            <pre><code>conda create -n openomicsbench --override-channels --strict-channel-priority -c conda-forge -c bioconda python=3.12 openomicsbench=15.0.0
+            <div class="terminal-top"><span>Bioconda 16.0.0</span><span>Python 3.12</span></div>
+            <pre><code>conda create -n openomicsbench \
+  --override-channels --strict-channel-priority \
+  -c conda-forge -c bioconda \
+  python=3.12 openomicsbench=16.0.0
 conda activate openomicsbench
+python -m omicsbench --version
 python -m omicsbench demo my-first-run</code></pre>
           </div>
         </div>
