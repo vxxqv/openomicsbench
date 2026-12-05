@@ -18,7 +18,7 @@ The installed `omicsbench list` command shows 33 records. It also includes the s
 
 [Try the browser demo](https://vxxqv.github.io/openomicsbench/demo.html) to compare two small result lists against a shared reference and download the score report without installing Python.
 
-Use the [benchmark lab guide](docs/benchmark-lab.md) to compare rankers across known labels, audit a tied top-k cutoff, or carry a locked threshold into held-out data. The browser Workbench accepts local CSVs and exports aggregate reports you can compare in CI.
+[Try the group-reversal case](https://vxxqv.github.io/openomicsbench/lab.html?case=group-reversal) to see two scorers that tie overall and rank differently within each group. The [benchmark lab guide](docs/benchmark-lab.md) shows how to audit a tied top-k cutoff and validate a threshold on held-out data. The [browser Workbench](https://vxxqv.github.io/openomicsbench/workbench.html) accepts local CSVs and exports aggregate reports you can compare in CI.
 
 [Explore the abundance demo](https://vxxqv.github.io/openomicsbench/abundance.html) to see how label recovery and abundance agreement differ. Each example includes downloadable tables, a JSON report, and a link you can share.
 
