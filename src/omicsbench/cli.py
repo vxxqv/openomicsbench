@@ -454,7 +454,13 @@ def main():
                 out = compare(model,folder,args.results,args.detail_limit)
             else:
                 out = validate(model,folder)
-        print(json.dumps(out,indent=2,allow_nan=False))
+        rendered = json.dumps(out, indent=2, allow_nan=False)
+        report_path = getattr(args, "lab_report_path", None)
+        if report_path is None:
+            print(rendered)
+        else:
+            with report_path.open("x", encoding="utf-8", newline="\n") as destination:
+                destination.write(rendered + "\n")
         if args.command == "evidence" and out["status"] == "mismatch":
             sys.exit(2)
         if args.command == "lab" and args.lab_command == "guard" and out["status"] == "fail":
