@@ -24,7 +24,7 @@ The Workbench processes tables in the current browser tab. Downloading the JSON 
 
 ## Use the Python package
 
-Install the release with `python -m pip install openomicsbench==16.0.0`, or install from a checkout with `python -m pip install -e .`. Then run:
+Install the release with `python -m pip install openomicsbench==16.0.1`, or install from a checkout with `python -m pip install -e .`. Then run:
 
 ```sh
 omicsbench lab list
