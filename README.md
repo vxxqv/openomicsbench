@@ -47,7 +47,7 @@ The package runs offline after installation. Sequence files stay on the local co
 OpenOmicsBench requires Python 3.11 or newer.
 
 ```sh
-python -m pip install openomicsbench==16.0.0
+python -m pip install openomicsbench==16.0.1
 omicsbench --version
 omicsbench demo my-first-run
 ```
