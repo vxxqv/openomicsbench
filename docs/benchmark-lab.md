@@ -28,20 +28,20 @@ Install the release with `python -m pip install openomicsbench==16.0.0`, or inst
 
 ```sh
 omicsbench lab list
-omicsbench lab run group-reversal --threshold 0.65 --top-k 5
+omicsbench lab run group-reversal --threshold 0.65 --top-k 5 --json comparison.json
 omicsbench lab export score-ties > score-ties.json
 omicsbench lab export score-ties --tables score-ties.zip
 omicsbench lab run score-ties --top-k 5 --bootstrap 500 --seed 12
 ```
 
-`lab run` reports ranked metrics, the distinct thresholds, and group metrics for that case. `lab export` writes the source dataset as JSON. Its optional ZIP contains aligned truth, group, and method CSVs with a manifest describing the score files and provenance.
+`lab run` reports ranked metrics, the distinct thresholds, and group metrics for that case. With `--json`, it writes UTF-8 to a new file. Omit the option to send the report to standard output. `lab export` writes the source dataset as JSON. Its optional ZIP contains aligned truth, group, and method CSVs with a manifest describing the score files and provenance.
 
 ## Evaluate your own score tables
 
 Create `truth.csv` with `feature_id,is_signal` and one or more score CSVs with `feature_id,score`. Use 0 for background and 1 for signal. Every table must contain the same unique feature IDs. Row order can differ. Higher finite scores must mean stronger evidence. Thresholds use the submitted score scale.
 
 ```sh
-omicsbench lab score --truth truth.csv --method "baseline=baseline.csv" --method "candidate=candidate.csv" --threshold 0.5 --top-k 5 --bootstrap 500 --seed 12 > comparison.json
+omicsbench lab score --truth truth.csv --method "baseline=baseline.csv" --method "candidate=candidate.csv" --threshold 0.5 --top-k 5 --bootstrap 500 --seed 12 --json comparison.json
 ```
 
 The CSV command runs locally. Add `--groups groups.csv` to produce group reports. The optional CSV must have exactly `feature_id,group` and the same unique IDs. A table with missing, extra or duplicate IDs returns an error, preventing a method from gaining an advantage by withholding hard examples.
