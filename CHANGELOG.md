@@ -1,5 +1,11 @@
 # Changes
 
+## 16.0.1
+
+- Save Lab run and score outputs to a new UTF-8 JSON file with `--json`.
+- Link the group-reversal example from the README.
+- Preserve the Pages deploy artifact when a workflow is rerun.
+
 ## 16.0.0
 
 - Redesigned the homepage with task-based starting points, live catalog counts, and links to interactive examples.
