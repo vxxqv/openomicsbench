@@ -1,6 +1,8 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -23,6 +25,19 @@ class LabCommandTests(unittest.TestCase):
         selected = self.command("choose", "score-ties", "--min-recall", "0.2", "--max-fp", "10")
         self.assertEqual(len(selected["methods"]), len(run["methods"]))
         self.assertEqual(len(self.command("audit", "score-ties")["fingerprint_sha256"]), 64)
+
+    def test_cli_saves_utf8_report_without_overwriting(self):
+        with TemporaryDirectory() as directory:
+            report = Path(directory) / "comparison.json"
+            args = [sys.executable, "-m", "omicsbench", "lab", "run", "group-reversal"]
+            stdout = subprocess.run(args, capture_output=True, check=True).stdout
+            saved = subprocess.run([*args, "--json", str(report)], capture_output=True, check=True)
+            self.assertEqual(saved.stdout, b"")
+            self.assertEqual(report.read_bytes(), stdout.replace(b"\r\n", b"\n"))
+
+            duplicate = subprocess.run([*args, "--json", str(report)], capture_output=True)
+            self.assertEqual(duplicate.returncode, 1)
+            self.assertEqual(report.read_bytes(), stdout.replace(b"\r\n", b"\n"))
 
     def test_exported_tables_round_trip_through_all_tools(self):
         with TemporaryDirectory() as directory:
