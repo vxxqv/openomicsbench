@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openomicsbench"
-version = "16.0.0"
+version = "16.0.1"
 description = "Offline omics benchmarks, checked RNA-seq inputs, and reproducible ranking and result scoring"
 readme = {file = "README.md", content-type = "text/markdown"}
 license = "Apache-2.0"
