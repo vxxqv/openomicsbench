@@ -45,6 +45,8 @@ def add_lab_parser(commands):
     _csv_arguments(score, required=True)
     score.add_argument("--threshold", type=float, default=0.5, help="Call scores at or above this cutoff.")
     for analysis in (run, score):
+        analysis.add_argument("--json", dest="lab_report_path", type=Path, metavar="REPORT.json",
+                              help="Write the report to a new UTF-8 JSON file.")
         analysis.add_argument("--top-k", type=int, help="Report the fair precision range at this shortlist size.")
         analysis.add_argument(
             "--bootstrap", type=int, default=0, metavar="REPLICATES",
