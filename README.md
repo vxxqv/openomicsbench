@@ -54,11 +54,11 @@ omicsbench demo my-first-run
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
-To install OpenOmicsBench 16.0.0 from Bioconda, create a fresh environment on Linux or macOS. On Windows, run these commands in WSL or use the pip install above from native Windows.
+To install OpenOmicsBench 16.0.1 from Bioconda, create a fresh environment on Linux or macOS. On Windows, run these commands in WSL or use the pip install above from native Windows.
 
 ```sh
 conda create -n openomicsbench --override-channels --strict-channel-priority \
-  -c conda-forge -c bioconda/label/main python=3.12 openomicsbench=16.0.0
+  -c conda-forge -c bioconda/label/main python=3.12 openomicsbench=16.0.1
 conda activate openomicsbench
 python -m omicsbench --version
 python -m omicsbench lab list
