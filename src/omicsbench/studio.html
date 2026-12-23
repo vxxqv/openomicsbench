@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark Studio · OpenOmicsBench</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f2a;--pine:#103f37;--green:#006c54;--line:#cdd9d1;--a:#147566;--b:#6153b3;--muted:#49635c;--lime:#ccf586;--paper:#f6f8f2;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header{background:var(--pine);color:white}
+.wrap{max-width:1340px;margin:auto;padding:0 clamp(16px,4vw,66px)}
+nav,.row,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{height:68px}
+nav a{color:white;font-weight:700;text-decoration:none;letter-spacing:-.4px;font-size:18px}
+.mark{display:inline-block;vertical-align:middle;width:24px;height:24px;background:repeating-linear-gradient(115deg,var(--lime) 0 3px,transparent 3px 6px);border-radius:50%;margin-right:8px}
+.kicker,small,.index{font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+nav small{color:var(--lime)}
+main.wrap{display:grid;grid-template-columns:238px minmax(0,1fr);gap:clamp(24px,4vw,70px);padding-block:34px}
+aside{border-right:1px solid var(--line);padding-right:22px}
+aside h2{font-size:19px;margin:0}
+aside h3{color:var(--muted);margin:24px 0 7px}
+input,button,select,textarea,summary{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,select{background:white;border:1px solid #aebfb6;border-radius:7px;padding:9px 14px;font-weight:600;font-size:14px}
+button:hover,summary:hover{background:#e6f0e6}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover{background:var(--green)}
+:focus-visible{outline:3px solid #db7717;outline-offset:3px}
+aside button{display:block;text-align:left;width:100%;padding:8px 7px;font-size:13px;border:0;background:transparent;font-weight:500}
+aside button[aria-current=true]{background:#dceccf;color:#16483e;font-weight:700}
+.index{margin-right:8px;color:var(--muted);font-size:11px}
+.mobile{display:none}
+article{min-width:0}
+.kicker{color:var(--green)}
+h1,h2,h3,p,figure{margin:0}
+h1{font:500 clamp(32px,4vw,54px)/1.08 Georgia,serif;letter-spacing:-.04em;margin-top:14px}
+.lead{color:var(--muted);font-size:17px;margin:9px 0 20px;max-width:65ch}
+.tools{gap:8px}
+.board{margin:20px 0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 16px #18372c06}
+.pad{padding:clamp(14px,2vw,24px)}
+.chartHeader{background:#eff4eb;padding:14px 22px}
+h2{font-size:18px;letter-spacing:-.025em}
+.legend{font-size:13px;gap:15px;color:var(--muted)}
+.dot:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tone);margin-right:6px}
+.inkA{--tone:var(--a)}.inkB{--tone:var(--b)}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+figure{min-width:0}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;color:var(--tone);gap:8px;flex-wrap:wrap;font-weight:700}
+.number{font:500 30px/1 Georgia,serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;max-height:275px;margin:12px auto}
+svg text{font:12px var(--mono);fill:var(--ink)}
+svg .inverse{fill:white}
+.note{font-size:14px;color:var(--muted)}
+#cutoffs{margin:12px 0 0}
+input[type=range]{accent-color:var(--pine);vertical-align:middle;width:min(300px,100%);margin-inline:10px}
+#verdict{font-weight:600;font-size:15px;border-top:1px solid var(--line);padding:14px 22px}
+#explain{margin-top:8px}
+.scroller{overflow:auto;max-height:400px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#edf2ea;color:var(--muted);font-weight:600}
+td{font:14px var(--mono)}
+td:first-child{font:14px system-ui,sans-serif}
+tr:last-child td{border-bottom:0}
+tr:first-child td{font-weight:600}
+details{border-top:1px solid var(--line);padding-block:6px}
+summary{font-weight:650;padding:11px 0}
+details p{margin-bottom:12px}
+#editor{margin:14px 0 0;padding:16px;background:#e3ecdf;border-radius:10px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.inputs label{display:block;font-weight:600}
+textarea{width:100%;resize:vertical;font:13px/1.6 var(--mono);padding:9px;border:1px solid #97aea0;border-radius:6px}
+input[type=file]{width:100%;font-size:12px}
+#error{color:#9e2618;font-weight:600;overflow-wrap:anywhere}
+.downloads{margin:12px 0}
+footer{padding:18px 0 35px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:930px){
+ main.wrap{display:block;padding-top:18px}aside,nav small{display:none}
+ .mobile{display:block;margin-bottom:22px}.mobile select{display:block;width:100%;margin-top:5px}
+ nav{height:55px}.plots{gap:12px}
+}
+@media(max-width:630px){
+ .plots,.inputs{grid-template-columns:1fr}.chartHeader{padding:12px 14px}
+ .lead{font-size:15px}.tools button{font-size:13px;padding:9px 11px}
+ figure+figure{border-top:1px solid var(--line);padding-top:16px}
+ .number{font-size:25px}td,th{padding:9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a href="https://vxxqv.github.io/openomicsbench/"><span class="mark"></span>OpenOmicsBench</a><small>Benchmark Studio &nbsp; / &nbsp; Local processing</small></nav></header>
+<main class="wrap">
+<aside><div class="row"><h2>Cases</h2><small id="count"></small></div><div id="library"></div></aside>
+<article>
+<label class="mobile">Choose a case<select id="picker"></select></label>
+<div class="row"><div class="kicker" id="family"></div><small id="source"></small></div>
+<h1 id="title"></h1><p class="lead" id="question"></p>
+<div class="tools">
+<button class="primary" id="edit" aria-controls="editor" aria-expanded="false">Use your own tables</button>
+<button id="download">Download report ↓</button>
+<button id="reset">Reset</button>
+</div>
+<section id="editor" hidden>
+<h2>Compare two methods</h2>
+<p class="note" id="format"></p>
+<div class="inputs" id="inputs"></div>
+<div class="tools"><button class="primary" id="apply">Run comparison</button><button id="cancel">Discard edits</button></div>
+<p id="error" role="alert"></p>
+</section>
+<section class="board" aria-label="Comparison">
+<div class="row chartHeader"><h2 id="chartTitle"></h2><div class="legend"><span class="dot inkA">Baseline A</span><span class="dot inkB">Candidate B</span></div></div>
+<div class="pad">
+<div class="plots">
+<figure class="inkA"><figcaption><span id="metricA"></span><span class="number" id="valueA"></span></figcaption><div id="plotA"></div></figure>
+<figure class="inkB"><figcaption><span id="metricB"></span><span class="number" id="valueB"></span></figcaption><div id="plotB"></div></figure>
+</div>
+<p class="note" id="caption"></p>
+<label id="cutoffs" hidden>Reciprocal overlap <input id="threshold" type="range" min="1" max="100" value="50"><output id="percent"></output></label>
+</div>
+<p id="verdict" aria-live="polite"></p>
+</section>
+<div class="row"><h2>Metric breakdown</h2><button id="csv">Save metrics ↓</button></div>
+<p class="note" id="explain"></p>
+<div class="scroller board" id="metrics"></div>
+<details><summary id="errorTitle">Inspect errors</summary><p class="note" id="errorNote"></p><div class="scroller" id="errors"></div></details>
+<details><summary>Download input tables</summary><div class="tools downloads" id="tables"></div><p class="note">Plain TSV files for the Python CLI. The JSON report includes numeric results, error rows and the settings used.</p></details>
+<footer>Results describe these tables only. Built-in examples are synthetic. Your data stays in this tab. Changing case or resetting clears edits.</footer>
+</article>
+</main>
+<script type="application/json" id="data">/*STUDIO_DATA*/</script>
+<script>/*STUDIO_CODE*/</script>
+</body></html>

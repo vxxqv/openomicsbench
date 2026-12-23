@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openomicsbench"
-version = "16.0.1"
+version = "17.0.0"
 description = "Offline omics benchmarks, checked RNA-seq inputs, and reproducible ranking and result scoring"
 readme = {file = "README.md", content-type = "text/markdown"}
 license = "Apache-2.0"
@@ -42,4 +42,4 @@ ORCID = "https://orcid.org/0009-0005-1859-5107"
 where = ["src"]
 
 [tool.setuptools.package-data]
-omicsbench = ["benchmark_cases/*.json"]
+omicsbench = ["benchmark_cases/*.json", "studio.html", "studio.js"]
