@@ -13,6 +13,7 @@
   <title>OpenOmicsBench | Inspectable omics benchmarks</title>
   <script src="collection.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="preview.js" defer></script>
 </head>
 <body class="home-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +22,7 @@
       <a class="brand home-brand" href="#top" aria-label="OpenOmicsBench home"><span class="home-mark" aria-hidden="true"></span>OpenOmicsBench</a>
       <nav aria-label="Main navigation">
         <a href="workbench.html">Workbench</a>
-        <a class="home-nav-lab" href="lab.html">Benchmark Lab</a>
+        <a class="home-nav-lab" href="studio.html">Studio</a>
         <a href="#collection">Catalog</a>
         <a href="#guides">Guides</a>
         <a href="#start">Install</a>
@@ -33,36 +34,28 @@
   <main id="main">
     <section class="hero wrap home-hero" id="top" aria-labelledby="hero-title">
       <div class="home-intro">
-        <p class="home-label">Open-source bioinformatics benchmarks</p>
-        <h1 id="hero-title">Benchmarks<br>you can <em>inspect.</em></h1>
-        <p class="lead">Evaluate software against traceable reference datasets. Explore a worked case, compare your own results in the browser, or run the same checks offline.</p>
+        <p class="home-label">OpenOmicsBench / Benchmark Studio</p>
+        <h1 id="hero-title">What changed<br>in your <em>results?</em></h1>
+        <p class="lead">Compare two methods against the same reference. Explore 16 synthetic cases, inspect individual errors, or score your own tables locally.</p>
         <div class="hero-actions">
-          <a class="button primary" href="lab.html">Open Benchmark Lab <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="workbench.html">Analyze your own results <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="studio.html#tax-swap">Open Benchmark Studio <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#collection">Browse the catalog <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="home-release-note"><a href="#start">Install 16.0.1</a> <span aria-hidden="true">·</span> <a href="https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.1">Release notes</a></p>
+        <p class="home-release-note"><a href="#start">Install stable 16.0.1</a> <span aria-hidden="true">·</span> <a href="https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.1">Release notes</a></p>
       </div>
-      <figure class="home-coverage" aria-labelledby="coverage-title">
-        <figcaption>
-          <span class="home-label" id="coverage-title">Catalog at a glance</span>
-          <div class="home-coverage-total"><strong id="benchmark-count">31</strong><span>benchmarks<br>in the web catalog</span></div>
-        </figcaption>
-        <div class="home-bars">
-          <div class="home-bar" data-catalog-group="rnaseq">
-            <span id="bar-rnaseq">Bulk RNA-seq</span><meter min="0" max="31" value="16" aria-labelledby="bar-rnaseq" aria-valuetext="16 of 31 benchmarks"></meter><strong aria-hidden="true">16</strong>
-          </div>
-          <div class="home-bar" data-catalog-group="singlecell">
-            <span id="bar-singlecell">Single-cell</span><meter min="0" max="31" value="7" aria-labelledby="bar-singlecell" aria-valuetext="7 of 31 benchmarks"></meter><strong aria-hidden="true">7</strong>
-          </div>
-          <div class="home-bar" data-catalog-group="sequences">
-            <span id="bar-sequences">Sequence &amp; classification</span><meter min="0" max="31" value="7" aria-labelledby="bar-sequences" aria-valuetext="7 of 31 benchmarks"></meter><strong aria-hidden="true">7</strong>
-          </div>
-          <div class="home-bar" data-catalog-group="intervals">
-            <span id="bar-intervals">Genomic intervals</span><meter min="0" max="31" value="1" aria-labelledby="bar-intervals" aria-valuetext="1 of 31 benchmarks"></meter><strong aria-hidden="true">1</strong>
-          </div>
+      <section class="peak-preview" aria-labelledby="preview-title">
+        <div class="preview-head"><span class="home-label">Synthetic peaks</span><span>01 / 05</span></div>
+        <h2 id="preview-title">When does a peak count?</h2>
+        <p>Raise the minimum overlap. Watch the lead change.</p>
+        <div class="strips" role="img" aria-label="Three independent reference intervals. A shifts the three calls by 20, 40 and 50 percent. B matches the first two exactly and misses the third.">
+          <span>Truth</span><i></i><i></i><i></i>
+          <span>A</span><i data-shift="20"></i><i data-shift="40"></i><i data-shift="50"></i>
+          <span>B</span><i></i><i></i><i class="empty"></i>
         </div>
-        <p class="home-coverage-note">Bars show each family’s share of the catalog.</p>
-      </figure>
+        <div class="preview-control"><label for="overlap">Reciprocal overlap</label><output id="overlap-value" for="overlap">50%</output></div>
+        <input id="overlap" type="range" min="1" max="100" value="50">
+        <div class="preview-result" aria-live="polite"><span>A · F1 <strong id="score-a">1.00</strong></span><span>B · F1 <strong>0.80</strong></span><a href="studio.html#peak-shift" id="explore-peak">Inspect case ↗</a></div>
+      </section>
     </section>
 
     <section class="wrap home-paths" id="guides" aria-labelledby="what-title">
@@ -93,6 +86,27 @@
 
     <section class="wrap section home-catalog" id="collection" aria-labelledby="collection-title">
       <div class="section-heading"><h2 id="collection-title">Find a benchmark</h2><p>Search by assay, study, species or identifier.</p></div>
+      <figure class="home-coverage" aria-labelledby="coverage-title">
+        <figcaption>
+          <span class="home-label" id="coverage-title">Reference catalog</span>
+          <div class="home-coverage-total"><strong id="benchmark-count">31</strong><span>benchmarks<br>in the web catalog</span></div>
+        </figcaption>
+        <div class="home-bars">
+          <div class="home-bar" data-catalog-group="rnaseq">
+            <span id="bar-rnaseq">Bulk RNA-seq</span><meter min="0" max="31" value="16" aria-labelledby="bar-rnaseq" aria-valuetext="16 of 31 benchmarks"></meter><strong aria-hidden="true">16</strong>
+          </div>
+          <div class="home-bar" data-catalog-group="singlecell">
+            <span id="bar-singlecell">Single-cell</span><meter min="0" max="31" value="7" aria-labelledby="bar-singlecell" aria-valuetext="7 of 31 benchmarks"></meter><strong aria-hidden="true">7</strong>
+          </div>
+          <div class="home-bar" data-catalog-group="sequences">
+            <span id="bar-sequences">Sequence &amp; classification</span><meter min="0" max="31" value="7" aria-labelledby="bar-sequences" aria-valuetext="7 of 31 benchmarks"></meter><strong aria-hidden="true">7</strong>
+          </div>
+          <div class="home-bar" data-catalog-group="intervals">
+            <span id="bar-intervals">Genomic intervals</span><meter min="0" max="31" value="1" aria-labelledby="bar-intervals" aria-valuetext="1 of 31 benchmarks"></meter><strong aria-hidden="true">1</strong>
+          </div>
+        </div>
+        <p class="home-coverage-note">Bars show each family’s share of the catalog.</p>
+      </figure>
       <div class="catalog-controls">
         <label for="search">Search collection</label>
         <input id="search" type="search" placeholder="Try Arabidopsis, variants, single-cell…" autocomplete="off">
