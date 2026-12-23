@@ -9,6 +9,7 @@ from omicsbench.lab_audit import audit_case
 from omicsbench.lab_calibration import calibrate_case
 from omicsbench.lab_cli import bundled_cases
 from omicsbench.lab_holdout import evaluate_holdout
+from omicsbench.studio_cli import studio_html
 
 
 def build(output: Path) -> None:
@@ -24,6 +25,7 @@ def build(output: Path) -> None:
     if not cases:
         raise ValueError("No bundled benchmark cases found.")
     output.mkdir(parents=True, exist_ok=True)
+    (output / "studio.html").write_text(studio_html(), encoding="utf-8", newline="\n")
     asset = {"schema_version": 1, "cases": cases}
     (output / "benchmark-lab.json").write_text(
         json.dumps(asset, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n",
