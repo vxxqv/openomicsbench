@@ -1,5 +1,14 @@
 # Changes
 
+## 17.0.0 (candidate)
+
+- Compare reference and prediction tables in the offline [Benchmark Studio](docs/studio.md).
+- Inspect five mock taxonomy cases, five genomic peak cases, three expression quantification cases and three cell-mixture cases.
+- Audit one-to-one peak matches, class confusion, feature residuals and sample-level composition errors.
+- Run threshold sweeps and compare a candidate with a baseline in CI.
+- Try a live peak comparison on the homepage and open the same cutoff in Studio.
+- Existing collection IDs, reference data and ranking cases are unchanged.
+
 ## 16.0.1
 
 - Save Lab run and score outputs to a new UTF-8 JSON file with `--json`.
