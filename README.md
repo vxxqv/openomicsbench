@@ -8,11 +8,23 @@
 [![Bioconda license](https://anaconda.org/bioconda/openomicsbench/badges/license.svg)](https://anaconda.org/bioconda/openomicsbench)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/openomicsbench.svg?label=downloads&color=brightgreen)](https://anaconda.org/bioconda/openomicsbench)
 
-OpenOmicsBench 16.0.0 adds a redesigned site, 15 synthetic benchmark datasets, a local browser Workbench, and offline tools for scoring, held-out validation, and CI regression checks. [GitHub release](https://github.com/vxxqv/openomicsbench/releases/tag/v16.0.0) · [PyPI package](https://pypi.org/project/openomicsbench/16.0.0/) · [Bioconda package](https://anaconda.org/bioconda/openomicsbench/files) · [Browser Workbench](https://vxxqv.github.io/openomicsbench/workbench.html)
+**Version 17 candidate** · [Benchmark Studio guide](docs/studio.md) · [Current stable release](https://github.com/vxxqv/openomicsbench/releases/latest)
+
+Compare two result tables against the same reference. Studio includes five mock taxonomy examples, five genomic peak examples, three expression quantification examples and three cell-mixture examples. Inspect individual errors, sweep overlap thresholds and catch regressions in CI.
+
+From this source checkout, run the following in a fresh Python 3.11+ environment.
+
+```sh
+python -m pip install .
+omicsbench studio report studio.html
+omicsbench studio run --family peaks
+```
+
+Open `studio.html` locally. Choose **Shifted boundaries** and move the overlap slider from 50% to 75% to see why the winner changes. Use your own TSV files to try a comparison without sending data to a server.
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
-OpenOmicsBench is a compact benchmark collection and local toolkit for bioinformatics software testing, method checks and teaching. The v15 web catalog has 31 entries, including 16 certified bulk RNA-seq benchmarks, six sourced single-cell RNA-seq cases from one CellBench study, seven deterministic sequence and classification fixtures, a synthetic single-cell fixture, and a genomic peak-calling fixture. [Browse the web catalog](https://vxxqv.github.io/openomicsbench/).
+OpenOmicsBench is a compact benchmark collection and local toolkit for bioinformatics software testing, method checks and teaching. The web catalog has 31 entries, including 16 certified bulk RNA-seq benchmarks, six sourced single-cell RNA-seq cases from one CellBench study, seven deterministic sequence and classification fixtures, a synthetic single-cell fixture, and a genomic peak-calling fixture. [Browse the web catalog](https://vxxqv.github.io/openomicsbench/).
 
 The installed `omicsbench list` command shows 33 records. It also includes the synthetic bulk RNA-seq smoke fixture `fixture-001` and the original-source link `rnaseq-001`.
 
@@ -44,7 +56,7 @@ The package runs offline after installation. Sequence files stay on the local co
 
 ## Install
 
-OpenOmicsBench requires Python 3.11 or newer.
+The published stable package requires Python 3.11 or newer. For Studio, use the v17 source instructions above.
 
 ```sh
 python -m pip install openomicsbench==16.0.1
