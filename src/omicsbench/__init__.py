@@ -1,5 +1,5 @@
 """Discovery, validation and local analysis of compact omics benchmarks."""
-__version__ = "16.0.1"
+__version__ = "17.0.0"
 
 __all__ = ["Benchmark", "Collection", "__version__"]
 
