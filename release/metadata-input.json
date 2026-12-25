@@ -20,9 +20,55 @@
   "scientific_environment_lock": "runtime/environment-lock.json",
   "container_digest": null,
   "external_user_trial": null,
-  "release_commit": null,
-  "version_doi": null,
-  "post_upload_verification": null,
+  "release_commit": "2d4779a4262014201dba317c83934bdf872c21f4",
+  "version_doi": "10.5281/zenodo.25582073",
+  "post_upload_verification": {
+    "status": "pass",
+    "version_doi": "10.5281/zenodo.25582073",
+    "record_url": "https://zenodo.org/records/25582073",
+    "verified_at": "2026-12-25T14:05:02Z",
+    "git_commit": "2d4779a4262014201dba317c83934bdf872c21f4",
+    "git_tag": "v17.0.0",
+    "comparison_scope": "Compared extracted files by relative path and SHA-256 against the tagged inventory, including a separate comparison of the inventory itself.",
+    "missing_files": [],
+    "extra_files": [],
+    "changed_files": [],
+    "archive_content_match": true,
+    "archived_files": 648,
+    "inventory_files_verified": 647,
+    "zenodo_sha256": "14771855e408d8cb5152539bfb88f419c77365d2983618d35ad13eb0a630e6d6",
+    "github_sha256": "85cb1528a48b5557dd7670abfd3556362b1225c1d4bbd8a144eaefd86042886a",
+    "zenodo_md5": "7118763032799dd9545102f7e0ed2b81",
+    "github_md5": "16a626532c322d49fd7be3bc39e69940"
+  },
   "build_reproducibility": null,
-  "pypi_verification": null
+  "pypi_verification": {
+    "status": "pass",
+    "version": "17.0.0",
+    "url": "https://pypi.org/project/openomicsbench/17.0.0/",
+    "files": [
+      {
+        "filename": "openomicsbench-17.0.0-py3-none-any.whl",
+        "bytes": 46659583,
+        "sha256": "5c668ac5b7c3874df66c0c9d45982576802cf772110eff90645ff79897b230cf",
+        "file_set_match": true,
+        "normalized_content_match": true,
+        "comparison_scope": "All 372 payload files match the local build by path and SHA-256, excluding dist-info metadata."
+      },
+      {
+        "filename": "openomicsbench-17.0.0.tar.gz",
+        "bytes": 46490515,
+        "sha256": "866e152c42c3a98ba2a3ed70cfe907225e2c45b8187f3009be9cbb9f7b8e8507",
+        "file_set_match": true,
+        "normalized_content_match": true,
+        "comparison_scope": "All 423 payload files match the local build by path and SHA-256, excluding egg-info metadata, PKG-INFO and generated setup.cfg."
+      }
+    ]
+  },
+  "bioconda_verification": {
+    "version": "17.0.0",
+    "url": "https://conda.anaconda.org/bioconda/noarch/openomicsbench-17.0.0-pyhdfd78af_0.conda",
+    "sha256": "9521299318a834ed013ee47eae20f5d0c6c9d719f0c6dfcd02b73877f915544e",
+    "comparison_scope": "On Windows with Python 3.12, python -m omicsbench generated the same standalone Studio page and all 16 example results as the PyPI wheel. This was a maintainer check."
+  }
 }
