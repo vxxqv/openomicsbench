@@ -8,19 +8,11 @@
 [![Bioconda license](https://anaconda.org/bioconda/openomicsbench/badges/license.svg)](https://anaconda.org/bioconda/openomicsbench)
 [![Bioconda downloads](https://img.shields.io/conda/dn/bioconda/openomicsbench.svg?label=downloads&color=brightgreen)](https://anaconda.org/bioconda/openomicsbench)
 
-**Version 17 candidate** · [Benchmark Studio guide](docs/studio.md) · [Current stable release](https://github.com/vxxqv/openomicsbench/releases/latest)
+[**Try Benchmark Studio**](https://vxxqv.github.io/openomicsbench/studio.html?overlap=50#peak-shift) · [Download the offline page](https://github.com/vxxqv/openomicsbench/releases/download/v17.0.0/studio.html) · [Install](#install) · [17.0.0 release notes](https://github.com/vxxqv/openomicsbench/releases/tag/v17.0.0)
 
-Compare two result tables against the same reference. Studio includes five mock taxonomy examples, five genomic peak examples, three expression quantification examples and three cell-mixture examples. Inspect individual errors, sweep overlap thresholds and catch regressions in CI.
+**Can a stricter overlap rule change which method wins?** Open the *Shifted boundaries* example above. At 50% reciprocal overlap, method A matches all three peaks and has an F1 score of 1.00. Move the slider to 75%. A now matches one peak and scores 0.33, while B stays at 0.80 and takes the lead.
 
-From this source checkout, run the following in a fresh Python 3.11+ environment.
-
-```sh
-python -m pip install .
-omicsbench studio report studio.html
-omicsbench studio run --family peaks
-```
-
-Open `studio.html` locally. Choose **Shifted boundaries** and move the overlap slider from 50% to 75% to see why the winner changes. Use your own TSV files to try a comparison without sending data to a server.
+Studio includes 16 synthetic examples covering taxonomy, genomic peaks, expression quantification and cell mixtures. You can also compare two sets of predictions against your own reference. The browser processes your TSV files locally. [See table formats, metrics and CI examples](docs/studio.md).
 
 If OpenOmicsBench helps your work, please [star the repository](https://github.com/vxxqv/openomicsbench). Stars help other people discover the repository.
 
@@ -56,25 +48,34 @@ The package runs offline after installation. Sequence files stay on the local co
 
 ## Install
 
-The published stable package requires Python 3.11 or newer. For Studio, use the v17 source instructions above.
+Choose pip or Bioconda. For pip, start in a fresh Python 3.11+ environment.
 
 ```sh
-python -m pip install openomicsbench==16.0.1
-omicsbench --version
-omicsbench demo my-first-run
+python -m pip install openomicsbench==17.0.0
+python -m omicsbench --version
+python -m omicsbench demo my-first-run
 ```
 
 Open `my-first-run/report.html` for the example comparisons. The corresponding `report.json`, `reference-results/results.json` and `evidence.zip` are in the same output directory. The demo refuses to replace an existing directory.
 
-To install OpenOmicsBench 16.0.1 from Bioconda, create a fresh environment on Linux or macOS. On Windows, run these commands in WSL or use the pip install above from native Windows.
+For Bioconda, create a fresh environment. Use the module commands shown here on Windows, where the standalone launcher may be unavailable.
 
 ```sh
 conda create -n openomicsbench --override-channels --strict-channel-priority \
-  -c conda-forge -c bioconda/label/main python=3.12 openomicsbench=16.0.1
+  -c conda-forge -c bioconda python=3.12 openomicsbench=17.0.0
 conda activate openomicsbench
 python -m omicsbench --version
-python -m omicsbench lab list
+python -m omicsbench demo my-first-run
 ```
+
+With either installation, run the five synthetic peak cases and generate an offline copy of Studio in a writable directory.
+
+```sh
+python -m omicsbench studio run --family peaks
+python -m omicsbench studio report studio.html
+```
+
+Open `studio.html` in a browser. Use a new filename if the file already exists.
 
 In the Conda environment, use `python -m omicsbench` in place of `omicsbench` in the examples below.
 
@@ -557,4 +558,4 @@ The repository checker validates every manifest, file inventory, byte count, SHA
 
 ## Citation
 
-Zenodo releases list Vivaan Patni as the author. GitHub development and commits use the account `vxxqv`. Cite the exact archived release used in an analysis. The concept DOI [10.5281/zenodo.22551734](https://doi.org/10.5281/zenodo.22551734) resolves to the latest archived version.
+Zenodo releases list Vivaan Patni as the author. GitHub development and commits use the account `vxxqv`. Cite the exact release you used. For 17.0.0, use [10.5281/zenodo.25582073](https://doi.org/10.5281/zenodo.25582073). The concept DOI [10.5281/zenodo.22551734](https://doi.org/10.5281/zenodo.22551734) resolves to the latest archived version.
