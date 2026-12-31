@@ -4,13 +4,16 @@ Studio compares **processed result tables**. The 16 small, deterministic synthet
 
 ## Try the offline report
 
-Install the v17 source with `python -m pip install .` in a clean Python 3.11+ environment. Run the following commands from a writable directory.
+[Open the shifted boundaries example](https://vxxqv.github.io/openomicsbench/studio.html?overlap=50#peak-shift) in a browser or [download the standalone v17 report](https://github.com/vxxqv/openomicsbench/releases/download/v17.0.0/studio.html) to use offline. Both work without Python.
+
+To generate the report and example tables yourself, start in a fresh Python 3.11+ environment and an empty writable directory. The commands below use the released package. If you are working from a source checkout, install with `python -m pip install .` at the repository root instead of the first command.
 
 ```sh
-omicsbench studio report studio.html
-omicsbench studio list
-omicsbench studio run --json results.json
-omicsbench studio export peak-shift peaks
+python -m pip install openomicsbench==17.0.0
+python -m omicsbench studio report studio.html
+python -m omicsbench studio list
+python -m omicsbench studio run --json results.json
+python -m omicsbench studio export peak-shift peaks
 ```
 
 Open `studio.html` directly. Choose **Shifted boundaries** and move reciprocal overlap from 50% to 75%. Method A matches all three intervals at 50% and only one at 75%. Method B always matches two of three with no extra calls. A leads 1.00 to 0.80 at the first cutoff. B leads 0.80 to 0.33 at the second.
@@ -19,13 +22,22 @@ Choose **Use your own tables** to paste or upload three local TSVs. Edit the ref
 
 ## Use your own outputs in CI
 
+Run these commands from the directory where you exported the example. In `validate peaks peaks/reference.tsv`, the first `peaks` selects the scoring method and the second is the folder containing the reference.
+
 ```sh
-omicsbench studio validate peaks peaks/reference.tsv peaks/A.tsv
-omicsbench studio score peaks peaks/reference.tsv peaks/A.tsv --json scored.json
-omicsbench studio compare peaks peaks/reference.tsv peaks/A.tsv peaks/B.tsv
-omicsbench studio sweep peaks/reference.tsv peaks/A.tsv --at 0.5 --at 0.75
-omicsbench studio guard peaks peaks/reference.tsv peaks/A.tsv peaks/B.tsv --cutoff 0.75 --max-drop 0.01
+python -m omicsbench studio validate peaks peaks/reference.tsv peaks/A.tsv
+python -m omicsbench studio score peaks peaks/reference.tsv peaks/A.tsv --json scored.json
+python -m omicsbench studio compare peaks peaks/reference.tsv peaks/A.tsv peaks/B.tsv
+python -m omicsbench studio sweep peaks/reference.tsv peaks/A.tsv --at 0.5 --at 0.75
+python -m omicsbench studio guard peaks peaks/reference.tsv peaks/A.tsv peaks/B.tsv --cutoff 0.75 --max-drop 0.01
 ```
+
+The final command passes on the exported example. To check that CI also catches a regression, rerun that command with `--cutoff 0.50`. Keep the tolerance fixed at 0.01.
+
+| Reciprocal overlap | Baseline A F1 | Candidate B F1 | Guard result |
+| --- | ---: | ---: | --- |
+| 0.75 | 0.33 | 0.80 | Pass (exit 0) |
+| 0.50 | 1.00 | 0.80 | Regression (exit 2) |
 
 Replace `A.tsv` with baseline output and `B.tsv` with candidate output. The guard compares unrounded primary metrics. Positive improvement favours B for every family. Exit codes are 0 for success, 1 for data or file errors and 2 for a regression outside tolerance or a command syntax error. Existing output files and export folders are protected from replacement. The CLI hashes parsed, sorted tables with their family so row order and line endings do not affect the fingerprint. Store the files alongside the JSON to reproduce a comparison.
 
