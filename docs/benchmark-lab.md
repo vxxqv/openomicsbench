@@ -4,7 +4,16 @@ The lab compares scoring methods against known binary labels. The 15 bundled dat
 
 ## Open a browser case
 
-Open the Benchmark Lab from the project homepage, select a case, and choose two methods. The precision–recall curves show the full ranking. The markers, method cards and group table use the selected score threshold. Set the shortlist size to examine a fixed selection budget. Download the dataset or the report to inspect the inputs, or use **Copy case link** to share the exact settings.
+[Open the group-reversal case](https://vxxqv.github.io/openomicsbench/lab.html?case=group-reversal&threshold=0.65&k=5). Both scorers have the same average precision (0.814 to three decimal places) across all 28 features. At a cutoff of 0.65, each finds 7 of the 14 signals and makes two false calls. Which scorer would you choose for `group-a`?
+
+Read the group table before deciding. The number of signals each scorer finds depends on the group.
+
+| Group | Scorer A | Scorer B |
+| --- | ---: | ---: |
+| `group-a` | 6 of 7 | 1 of 7 |
+| `group-b` | 1 of 7 | 6 of 7 |
+
+Change the cutoff and watch the group counts. The precision–recall curves still describe the full rankings. Change the shortlist size to try a fixed selection budget. Use **Copy case link** to share the settings or **Download comparison** to save the results.
 
 To preview the site from this checkout:
 
@@ -18,30 +27,40 @@ Open `http://localhost:8000/lab.html`. The Pages workflow generates the same JSO
 
 ## Compare your own results in the Workbench
 
-Open **Workbench** from the homepage or use **Open in Workbench** from a bundled case. Upload or paste the truth table and two or more named score tables. Add a group table to see where the same operating point behaves differently across groups. You can change the cutoff and shortlist size after running the comparison.
+Open the [Workbench](https://vxxqv.github.io/openomicsbench/workbench.html) or use **Open in Workbench** from a bundled case. Upload or paste the truth table and two or more named score tables. Add a group table to see where the same operating point behaves differently across groups. You can change the cutoff and shortlist size after running the comparison.
 
 The Workbench processes tables in the current browser tab. Downloading the JSON exports aggregate results and a SHA-256 fingerprint of the feature IDs, binary labels and group assignments. It omits input rows and the full list of unique scores. The CSV export is convenient for review in a spreadsheet. Review the exported method and group names before sharing. Use **Clear** to remove the inputs and results from the page.
 
 ## Use the Python package
 
-Install the release with `python -m pip install openomicsbench==16.0.1`, or install from a checkout with `python -m pip install -e .`. Then run:
+In a fresh Python 3.11+ environment, run these commands from an empty, writable directory.
 
 ```sh
-omicsbench lab list
-omicsbench lab run group-reversal --threshold 0.65 --top-k 5 --json comparison.json
-omicsbench lab export score-ties > score-ties.json
-omicsbench lab export score-ties --tables score-ties.zip
-omicsbench lab run score-ties --top-k 5 --bootstrap 500 --seed 12
+python -m pip install openomicsbench==17.0.0
+python -m omicsbench lab list
+python -m omicsbench lab run group-reversal --threshold 0.65 --top-k 5 --json comparison.json
+```
+
+Open `comparison.json`. For each entry in `methods`, compare `at_threshold.tp` with the two `groups[].at_threshold.tp` counts above. Use fresh output paths when repeating a run.
+
+To try a different case, export the inputs and evaluate a shortlist with tied scores.
+
+```sh
+python -m omicsbench lab export score-ties > score-ties.json
+python -m omicsbench lab export score-ties --tables score-ties.zip
+python -m omicsbench lab run score-ties --top-k 5 --bootstrap 500 --seed 12
 ```
 
 `lab run` reports ranked metrics, the distinct thresholds, and group metrics for that case. With `--json`, it writes UTF-8 to a new file. Omit the option to send the report to standard output. `lab export` writes the source dataset as JSON. Its optional ZIP contains aligned truth, group, and method CSVs with a manifest describing the score files and provenance.
 
 ## Evaluate your own score tables
 
-Create `truth.csv` with `feature_id,is_signal` and one or more score CSVs with `feature_id,score`. Use 0 for background and 1 for signal. Every table must contain the same unique feature IDs. Row order can differ. Higher finite scores must mean stronger evidence. Thresholds use the submitted score scale.
+For a practice run, extract `score-ties.zip` into a new directory. Keep `truth.csv` there and copy `scores/method-01.csv` and `scores/method-02.csv` beside it as `baseline.csv` and `candidate.csv`, respectively. Run the scoring and guard examples from that directory.
+
+For your own data, create `truth.csv` with `feature_id,is_signal` and one or more score CSVs with `feature_id,score`. Use 0 for background and 1 for signal. Every table must contain the same unique feature IDs. Row order can differ. Higher finite scores must mean stronger evidence. Thresholds use the submitted score scale.
 
 ```sh
-omicsbench lab score --truth truth.csv --method "baseline=baseline.csv" --method "candidate=candidate.csv" --threshold 0.5 --top-k 5 --bootstrap 500 --seed 12 --json comparison.json
+python -m omicsbench lab score --truth truth.csv --method "baseline=baseline.csv" --method "candidate=candidate.csv" --threshold 0.5 --top-k 5 --bootstrap 500 --seed 12 --json my-scores.json
 ```
 
 The CSV command runs locally. Add `--groups groups.csv` to produce group reports. The optional CSV must have exactly `feature_id,group` and the same unique IDs. A table with missing, extra or duplicate IDs returns an error, preventing a method from gaining an advantage by withholding hard examples.
@@ -49,9 +68,9 @@ The CSV command runs locally. Add `--groups groups.csv` to produce group reports
 ## Audit inputs, choose a cutoff, and check calibration
 
 ```sh
-omicsbench lab audit small-group-blind-spot
-omicsbench lab choose f1-switch --min-recall 0.5 --max-fp 2 --prefer f1
-omicsbench lab calibrate calibration-drift --bins 5
+python -m omicsbench lab audit small-group-blind-spot
+python -m omicsbench lab choose f1-switch --min-recall 0.5 --max-fp 2 --prefer f1
+python -m omicsbench lab calibrate calibration-drift --bins 5
 ```
 
 - **Input audit.** Review group sizes and prevalence, tied or constant scores, and pairwise ranking agreement. Use the SHA-256 fingerprint to identify the scoring inputs independently of row order.
@@ -63,7 +82,7 @@ Each tool also accepts `--truth`, repeated `--method` options, and optional `--g
 ## Validate a locked cutoff on held-out data
 
 ```sh
-omicsbench lab holdout group-reversal --test-fraction 0.3 --seed 11 --min-precision 0.65 --min-recall 0.25
+python -m omicsbench lab holdout group-reversal --test-fraction 0.3 --seed 11 --min-precision 0.65 --min-recall 0.25
 ```
 
 The example uses 20 tuning rows and eight held-out rows. Both methods select a cutoff of 0.59 on tuning rows. On held-out rows, Scorer A has F1 of 0.500 and misses the requested targets. Scorer B has F1 of 0.857 and meets them.
@@ -73,9 +92,9 @@ Use `--split split.csv` with your own `feature_id,split` table and mark every fe
 ## Guard saved results in CI
 
 ```sh
-omicsbench lab score --truth truth.csv --method model=baseline.csv --threshold 0.5 > baseline.json
-omicsbench lab score --truth truth.csv --method model=candidate.csv --threshold 0.5 > candidate.json
-omicsbench lab guard baseline.json candidate.json --max-drop average_precision=0.02 --max-drop recall=0.05
+python -m omicsbench lab score --truth truth.csv --method model=baseline.csv --threshold 0.5 --json baseline.json
+python -m omicsbench lab score --truth truth.csv --method model=candidate.csv --threshold 0.5 --json candidate.json
+python -m omicsbench lab guard baseline.json candidate.json --max-drop average_precision=0.02 --max-drop recall=0.05
 ```
 
 The guard compares methods with matching names, or a pair named with `--baseline-method` and `--candidate-method`. It requires the same truth fingerprint and class counts. Cutoff metrics require a matching threshold. Top-k precision requires a matching shortlist size. A drop beyond the allowed limit or an undefined required metric exits with status 2. Incompatible or malformed input exits with status 1.
